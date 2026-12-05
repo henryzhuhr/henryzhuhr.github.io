@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">数据结构</title>
+  <g fill="none" stroke="#6294c8" stroke-width="3" stroke-linejoin="round">
+    <path d="M32 16v8H12v8m20-8h20v8M12 44v7H8v4m4-4h12v4M52 44v7H40v4m12-4h4v4"/>
+  </g>
+  <rect x="23" y="4" width="18" height="12" rx="3" fill="#3b82f6"/>
+  <g fill="#16a1a0"><rect x="4" y="32" width="16" height="12" rx="3"/><rect x="44" y="32" width="16" height="12" rx="3"/></g>
+  <g fill="#e8a045"><circle cx="8" cy="59" r="4"/><circle cx="24" cy="59" r="4"/><circle cx="40" cy="59" r="4"/><circle cx="56" cy="59" r="4"/></g>
+</svg>

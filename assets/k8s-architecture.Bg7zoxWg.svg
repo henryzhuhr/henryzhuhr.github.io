@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="760"
+     viewBox="0 0 1000 760" role="img" aria-labelledby="architecture-title architecture-desc">
+  <title id="architecture-title">Kubernetes 控制平面与工作节点</title>
+  <desc id="architecture-desc">客户端、调度器、控制器和节点代理通过 API Server 读写资源；API Server 持久化状态到 etcd，kubelet 通过 CRI 调用容器运行时。</desc>
+
+  <defs>
+    <marker id="arrow"
+            markerWidth="8"
+            markerHeight="8"
+            refX="7" refY="4"
+            orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z"
+            fill="#64748b"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: Arial, "Microsoft YaHei",
+                     sans-serif;
+        fill: #1e293b;
+        text-anchor: middle;
+      }
+
+      .title {
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      .heading {
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .label {
+        font-size: 15px;
+      }
+
+      .small {
+        font-size: 12px;
+        fill: #475569;
+      }
+
+      .control-plane {
+        fill: #eff6ff;
+        stroke: #3b82f6;
+        stroke-width: 1.5;
+      }
+
+      .worker-node {
+        fill: #f0fdf4;
+        stroke: #16a34a;
+        stroke-width: 1.5;
+      }
+
+      .control-component {
+        fill: #dbeafe;
+        stroke: #3b82f6;
+        stroke-width: 1.2;
+      }
+
+      .node-component {
+        fill: #dcfce7;
+        stroke: #16a34a;
+        stroke-width: 1.2;
+      }
+
+      .pod {
+        fill: #ffffff;
+        stroke: #16a34a;
+        stroke-width: 1.2;
+      }
+
+      .line {
+        fill: none;
+        stroke: #64748b;
+        stroke-width: 1.6;
+        marker-end: url(#arrow);
+      }
+
+      .bidirectional {
+        fill: none;
+        stroke: #64748b;
+        stroke-width: 1.6;
+        marker-start: url(#arrow);
+        marker-end: url(#arrow);
+      }
+
+      .watch {
+        stroke-dasharray: 6 4;
+      }
+    </style>
+
+    <!-- 可复用的 Worker Node -->
+    <g id="worker">
+
+      <rect class="worker-node"
+            x="0" y="0"
+            width="460" height="300" rx="12"/>
+
+      <!-- kubelet -->
+      <rect class="node-component"
+            x="20" y="50"
+            width="200" height="48" rx="6"/>
+
+      <text class="label" x="120" y="79">
+        kubelet
+      </text>
+
+      <!-- kube-proxy -->
+      <rect class="node-component"
+            x="240" y="50"
+            width="200" height="48" rx="6"/>
+
+      <text class="label" x="340" y="72">
+        kube-proxy
+      </text>
+
+      <text class="small" x="340" y="88">
+        Service 网络规则
+      </text>
+
+      <!-- kubelet -> runtime -->
+      <path class="line"
+            d="M120 98 V135"/>
+
+      <text class="small" x="145" y="119">
+        CRI
+      </text>
+
+      <!-- Container Runtime -->
+      <rect class="node-component"
+            x="20" y="138"
+            width="420" height="45" rx="6"/>
+
+      <text class="label" x="230" y="166">
+        Container Runtime (containerd)
+      </text>
+
+      <!-- Runtime -> Pods -->
+      <path class="line"
+            d="M120 183 V210"/>
+
+      <path class="line"
+            d="M340 183 V210"/>
+
+      <!-- Pod 1 -->
+      <rect class="pod"
+            x="20" y="213"
+            width="200" height="70" rx="6"/>
+
+      <text class="label" x="120" y="234">
+        Pod
+      </text>
+
+      <rect class="node-component"
+            x="35" y="243"
+            width="170" height="28" rx="4"/>
+
+      <text class="small" x="120" y="261">
+        Container
+      </text>
+
+      <!-- Pod 2 -->
+      <rect class="pod"
+            x="240" y="213"
+            width="200" height="70" rx="6"/>
+
+      <text class="label" x="340" y="234">
+        Pod
+      </text>
+
+      <rect class="node-component"
+            x="255" y="243"
+            width="170" height="28" rx="4"/>
+
+      <text class="small" x="340" y="261">
+        Container
+      </text>
+
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="760" fill="#ffffff"/>
+
+  <text class="title" x="500" y="32">
+    Kubernetes Cluster Architecture
+  </text>
+
+  <!-- API Client -->
+  <rect x="380" y="50"
+        width="240" height="44" rx="8"
+        fill="#f1f5f9" stroke="#94a3b8"/>
+
+  <text class="label" x="500" y="77">
+    kubectl / API Client
+  </text>
+
+  <!-- Control Plane -->
+  <rect class="control-plane"
+        x="20" y="120"
+        width="960" height="220" rx="12"/>
+
+  <text class="heading" x="140" y="148">
+    Control Plane
+  </text>
+
+  <!-- API Client -> API Server -->
+  <path class="line"
+        d="M500 94 V170"/>
+
+  <text class="small" x="535" y="112">
+    HTTPS
+  </text>
+
+  <!-- API Server -->
+  <rect class="control-component"
+        x="360" y="173"
+        width="280" height="50" rx="6"/>
+
+  <text class="heading" x="500" y="203">
+    kube-apiserver
+  </text>
+
+  <!-- Scheduler -->
+  <rect class="control-component"
+        x="45" y="265"
+        width="250" height="55" rx="6"/>
+
+  <text class="label" x="170" y="287">
+    kube-scheduler
+  </text>
+
+  <text class="small" x="170" y="306">
+    Pod 调度
+  </text>
+
+  <!-- Controller Manager -->
+  <rect class="control-component"
+        x="325" y="265"
+        width="350" height="55" rx="6"/>
+
+  <text class="label" x="500" y="287">
+    kube-controller-manager
+  </text>
+
+  <text class="small" x="500" y="306">
+    控制循环 / 状态协调
+  </text>
+
+  <!-- etcd -->
+  <rect class="control-component"
+        x="705" y="265"
+        width="250" height="55" rx="6"/>
+
+  <text class="label" x="830" y="287">
+    etcd
+  </text>
+
+  <text class="small" x="830" y="306">
+    集群状态存储
+  </text>
+
+  <!-- Control Plane communication -->
+  <path class="bidirectional"
+        d="M410 223 V240 H170 V265"/>
+
+  <path class="bidirectional"
+        d="M500 223 V265"/>
+
+  <path class="bidirectional"
+        d="M590 223 V240 H830 V265"/>
+
+  <!-- Worker Node 1 -->
+  <use href="#worker" x="20" y="420"/>
+
+  <text class="heading" x="250" y="449">
+    Worker Node 1
+  </text>
+
+  <!-- Worker Node 2 -->
+  <use href="#worker" x="520" y="420"/>
+
+  <text class="heading" x="750" y="449">
+    Worker Node 2
+  </text>
+
+  <!-- API Server -> Node 1 kubelet -->
+  <path class="bidirectional watch"
+        d="M360 190 H30 V370 H140 V470"/>
+
+  <!-- API Server -> Node 1 kube-proxy -->
+  <path class="bidirectional watch"
+        d="M360 210 H35 V390 H360 V470"/>
+
+  <!-- API Server -> Node 2 kubelet -->
+  <path class="bidirectional watch"
+        d="M640 190 H970 V370 H640 V470"/>
+
+  <!-- API Server -> Node 2 kube-proxy -->
+  <path class="bidirectional watch"
+        d="M640 210 H965 V390 H860 V470"/>
+
+  <text class="small" x="500" y="361">
+    Kubernetes API / List-Watch / Status
+  </text>
+
+  <!-- Legend -->
+  <path class="line"
+        d="M160 740 H210"/>
+
+  <text class="small" x="285" y="744">
+    调用 / 管理关系
+  </text>
+
+  <path class="bidirectional watch"
+        d="M540 740 H590"/>
+
+  <text class="small" x="710" y="744">
+    API 交互与状态同步
+  </text>
+
+</svg>

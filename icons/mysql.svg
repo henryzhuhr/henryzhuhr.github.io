@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">MySQL 数据库</title>
+  <path d="M8 15v32c0 7 48 7 48 0V15" fill="#00758f"/>
+  <ellipse cx="32" cy="15" rx="24" ry="9" fill="#0095b6"/>
+  <path d="M8 31c0 12 48 12 48 0M8 43c0 12 48 12 48 0" fill="none" stroke="#8ed9e8" stroke-width="2"/>
+  <path d="m38 41 8 5 10-13" fill="none" stroke="#f2a33a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
