@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1140" height="585"
+     viewBox="0 0 760 390"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Read Through 读穿透缓存架构</title>
+  <desc id="desc">
+    应用业务层通过统一缓存访问层读取数据，
+    缓存访问层负责缓存查询、未命中处理、
+    数据加载与缓存回填。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5"
+            orient="auto-start-reverse">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#64748b"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+        text-anchor: middle;
+      }
+
+      .heading { font-size: 16px; font-weight: 600; }
+      .label { font-size: 14px; }
+      .small { font-size: 12px; }
+      .muted { font-size: 11px; fill: #64748b; }
+
+      .client {
+        fill: #64748b;
+        fill-opacity: .05;
+        stroke: #94a3b8;
+      }
+
+      .application {
+        fill: #3b82f6;
+        fill-opacity: .05;
+        stroke: #60a5fa;
+      }
+
+      .layer {
+        fill: #8b5cf6;
+        fill-opacity: .035;
+        stroke: #8b5cf6;
+        stroke-opacity: .5;
+      }
+
+      .component {
+        fill: #8b5cf6;
+        fill-opacity: .05;
+        stroke: #8b5cf6;
+        stroke-opacity: .3;
+      }
+
+      .redis {
+        fill: #ef4444;
+        fill-opacity: .04;
+        stroke: #ef4444;
+        stroke-opacity: .5;
+      }
+
+      .database {
+        fill: #0d9488;
+        fill-opacity: .04;
+        stroke: #0d9488;
+        stroke-opacity: .5;
+      }
+
+      .layer-title { fill: #7c3aed; }
+      .redis-title { fill: #dc2626; }
+      .database-title { fill: #0d9488; }
+
+      .line {
+        fill: none;
+        stroke: #64748b;
+        stroke-width: 1.5;
+        marker-end: url(#arrow);
+      }
+
+      .bidirectional {
+        marker-start: url(#arrow);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+        .muted { fill: #94a3b8; }
+        .layer-title { fill: #a78bfa; }
+        .redis-title { fill: #f87171; }
+        .database-title { fill: #5eead4; }
+      }
+    </style>
+  </defs>
+
+  <!-- Client -->
+  <rect x="240" y="10" width="280" height="40"
+        rx="6" class="client"/>
+
+  <text x="380" y="35" class="label">
+    客户端 / Client
+  </text>
+
+  <path d="M380 50 V76" class="line"/>
+
+  <!-- Application -->
+  <rect x="180" y="76" width="400" height="54"
+        rx="6" class="application"/>
+
+  <text x="380" y="98" class="heading">
+    应用业务层 / Application
+  </text>
+
+  <text x="380" y="116" class="muted">
+    仅关注业务逻辑
+  </text>
+
+  <path d="M380 130 V164" class="line"/>
+
+  <text x="395" y="150" class="muted"
+        style="text-anchor:start">get(key)</text>
+
+  <!-- Read Through Layer -->
+  <rect x="100" y="164" width="560" height="102"
+        rx="7" class="layer"/>
+
+  <text x="380" y="187"
+        class="heading layer-title">
+    缓存访问层 / Read Through Layer
+  </text>
+
+  <rect x="114" y="202" width="124" height="36"
+        rx="4" class="component"/>
+
+  <rect x="250" y="202" width="124" height="36"
+        rx="4" class="component"/>
+
+  <rect x="386" y="202" width="124" height="36"
+        rx="4" class="component"/>
+
+  <rect x="522" y="202" width="124" height="36"
+        rx="4" class="component"/>
+
+  <g class="small">
+    <text x="176" y="224">缓存查询</text>
+    <text x="312" y="224">未命中处理</text>
+    <text x="448" y="224">数据加载</text>
+    <text x="584" y="224">缓存回填</text>
+  </g>
+
+  <text x="380" y="254" class="muted">
+    统一封装缓存访问策略
+  </text>
+
+  <!-- Redis access -->
+  <path d="M220 266 V312"
+        class="line bidirectional"/>
+
+  <text x="205" y="291" class="muted"
+        style="text-anchor:end">GET / SET</text>
+
+  <!-- Database access -->
+  <path d="M540 266 V312"
+        class="line bidirectional"/>
+
+  <text x="554" y="291" class="muted"
+        style="text-anchor:start">
+    Cache Miss / Load
+  </text>
+
+  <!-- Redis -->
+  <rect x="80" y="312" width="280" height="66"
+        rx="6" class="redis"/>
+
+  <text x="220" y="337"
+        class="heading redis-title">
+    Redis Cache
+  </text>
+
+  <text x="220" y="358" class="small">
+    可重建的缓存数据副本
+  </text>
+
+  <!-- Database -->
+  <rect x="400" y="312" width="280" height="66"
+        rx="6" class="database"/>
+
+  <text x="540" y="337"
+        class="heading database-title">
+    Database
+  </text>
+
+  <text x="540" y="358" class="small">
+    Source of Truth
+  </text>
+</svg>

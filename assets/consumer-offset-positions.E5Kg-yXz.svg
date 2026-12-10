@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250">
+  <rect x="0" y="0" width="820" height="250" fill="#f8fafc"/>
+
+  <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#334155">
+    <rect x="20" y="85" width="35" height="45" rx="3" fill="#ede9fe" stroke="#94a3b8"/>
+    <text x="37.5" y="112" font-size="10">100</text>
+    <rect x="58" y="85" width="35" height="45" rx="3" fill="#ede9fe" stroke="#94a3b8"/>
+    <text x="75.5" y="112" font-size="10">101</text>
+    <rect x="96" y="85" width="35" height="45" rx="3" fill="#ede9fe" stroke="#94a3b8"/>
+    <text x="113.5" y="112" font-size="10">102</text>
+    <rect x="134" y="85" width="35" height="45" rx="3" fill="#ede9fe" stroke="#94a3b8"/>
+    <text x="151.5" y="112" font-size="10">103</text>
+    <rect x="172" y="85" width="35" height="45" rx="3" fill="#ede9fe" stroke="#94a3b8"/>
+    <text x="189.5" y="112" font-size="10">104</text>
+    <rect x="210" y="85" width="35" height="45" rx="3" fill="#dcfce7" stroke="#94a3b8"/>
+    <text x="227.5" y="112" font-size="10">105</text>
+    <rect x="248" y="85" width="35" height="45" rx="3" fill="#dcfce7" stroke="#94a3b8"/>
+    <text x="265.5" y="112" font-size="10">106</text>
+    <rect x="286" y="85" width="35" height="45" rx="3" fill="#dcfce7" stroke="#94a3b8"/>
+    <text x="303.5" y="112" font-size="10">107</text>
+    <rect x="324" y="85" width="35" height="45" rx="3" fill="#dbeafe" stroke="#94a3b8"/>
+    <text x="341.5" y="112" font-size="10">108</text>
+    <rect x="362" y="85" width="35" height="45" rx="3" fill="#dbeafe" stroke="#94a3b8"/>
+    <text x="379.5" y="112" font-size="10">109</text>
+    <rect x="400" y="85" width="35" height="45" rx="3" fill="#fef3c7" stroke="#94a3b8"/>
+    <text x="417.5" y="112" font-size="10">110</text>
+    <rect x="438" y="85" width="35" height="45" rx="3" fill="#fef3c7" stroke="#94a3b8"/>
+    <text x="455.5" y="112" font-size="10">111</text>
+    <rect x="476" y="85" width="35" height="45" rx="3" fill="#fef3c7" stroke="#94a3b8"/>
+    <text x="493.5" y="112" font-size="10">112</text>
+    <rect x="514" y="85" width="35" height="45" rx="3" fill="#fef3c7" stroke="#94a3b8"/>
+    <text x="531.5" y="112" font-size="10">113</text>
+    <rect x="552" y="85" width="35" height="45" rx="3" fill="#fef3c7" stroke="#94a3b8"/>
+    <text x="569.5" y="112" font-size="10">114</text>
+    <rect x="590" y="85" width="35" height="45" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="607.5" y="112" font-size="10">115</text>
+    <rect x="628" y="85" width="35" height="45" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="645.5" y="112" font-size="10">116</text>
+    <rect x="666" y="85" width="35" height="45" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="683.5" y="112" font-size="10">117</text>
+    <rect x="704" y="85" width="35" height="45" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="721.5" y="112" font-size="10">118</text>
+    <rect x="742" y="85" width="35" height="45" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="759.5" y="112" font-size="10">119</text>
+
+    <path d="M210 60V83" stroke="#9333ea" stroke-width="2"/>
+    <text x="210" y="25" fill="#9333ea" font-weight="bold">Committed Offset</text>
+    <text x="210" y="44" fill="#9333ea">105</text>
+
+    <path d="M324 132V183" stroke="#16a34a" stroke-width="2"/>
+    <text x="324" y="205" fill="#16a34a" font-weight="bold">Processed Next</text>
+    <text x="324" y="224" fill="#16a34a">108</text>
+
+    <path d="M400 60V83" stroke="#2563eb" stroke-width="2"/>
+    <text x="400" y="25" fill="#2563eb" font-weight="bold">Consumer Position</text>
+    <text x="400" y="44" fill="#2563eb">110</text>
+
+    <path d="M590 132V183" stroke="#d97706" stroke-width="2"/>
+    <text x="590" y="205" fill="#d97706" font-weight="bold">Fetch Position</text>
+    <text x="590" y="224" fill="#d97706">115</text>
+
+    <path d="M780 60V83" stroke="#64748b" stroke-width="2"/>
+    <text x="780" y="25" fill="#64748b" font-weight="bold">HW / LEO</text>
+    <text x="780" y="44" fill="#64748b">120</text>
+
+    <text x="115" y="150">已提交</text>
+    <text x="267" y="150">已处理</text>
+    <text x="362" y="165" font-size="10">待处理</text>
+    <text x="495" y="150">客户端缓存</text>
+    <text x="685" y="150">尚未拉取</text>
+  </g>
+</svg>

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="600" viewBox="0 0 1000 600">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#64748b"/>
+    </marker>
+    <marker id="red" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#dc2626"/>
+    </marker>
+    <marker id="green" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#16a34a"/>
+    </marker>
+
+    <!-- 已完成消息 -->
+    <g id="completed">
+      <rect width="105" height="65" rx="4"
+            fill="#dcfce7" stroke="#16a34a"/>
+      <text x="52.5" y="48" fill="#166534"
+            font-size="12">已完成</text>
+    </g>
+
+    <!-- 处理中消息 -->
+    <g id="processing">
+      <rect width="105" height="65" rx="4"
+            fill="#ffedd5" stroke="#d97706"/>
+      <text x="52.5" y="48" fill="#b45309"
+            font-size="12">处理中</text>
+    </g>
+
+    <!-- 未处理消息 -->
+    <g id="pending">
+      <rect width="105" height="65" rx="4"
+            fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="52.5" y="48" fill="#64748b"
+            font-size="12">未处理</text>
+    </g>
+  </defs>
+
+  <g font-family="sans-serif" font-size="13"
+     text-anchor="middle" fill="#334155">
+
+    <!-- 背景 -->
+    <rect x="10" y="10" width="980" height="580"
+          rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <text x="500" y="35" font-size="17" font-weight="bold">
+      Consumer Offset 连续提交原则
+    </text>
+
+    <!-- 图例 -->
+    <rect x="265" y="50" width="14" height="14"
+          rx="2" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="315" y="61" font-size="11">已完成</text>
+
+    <rect x="405" y="50" width="14" height="14"
+          rx="2" fill="#ffedd5" stroke="#d97706"/>
+    <text x="455" y="61" font-size="11">处理中</text>
+
+    <rect x="545" y="50" width="14" height="14"
+          rx="2" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="595" y="61" font-size="11">未处理</text>
+
+    <!-- 第一阶段 -->
+    <rect x="30" y="85" width="940" height="140"
+          rx="5" fill="#fff" stroke="#cbd5e1"/>
+
+    <text x="150" y="108" font-weight="bold">
+      阶段一：并发处理中
+    </text>
+
+    <use href="#completed" x="200" y="140"/>
+    <use href="#processing" x="320" y="140"/>
+    <use href="#completed" x="440" y="140"/>
+    <use href="#completed" x="560" y="140"/>
+    <use href="#pending" x="680" y="140"/>
+    <use href="#pending" x="800" y="140"/>
+
+    <g font-weight="bold">
+      <text x="252.5" y="165">Offset 99</text>
+      <text x="372.5" y="165">Offset 100</text>
+      <text x="492.5" y="165">Offset 101</text>
+      <text x="612.5" y="165">Offset 102</text>
+      <text x="732.5" y="165">Offset 103</text>
+      <text x="852.5" y="165">Offset 104</text>
+    </g>
+
+    <!-- 当前提交位置 -->
+    <path d="M372.5 119V138" stroke="#2563eb"
+          stroke-width="2" marker-end="url(#arrow)"/>
+
+    <text x="372.5" y="114" fill="#2563eb"
+          font-size="11" font-weight="bold">
+      Committed Offset = 100
+    </text>
+
+    <!-- 第二阶段：错误提交 -->
+    <rect x="30" y="240" width="940" height="155"
+          rx="5" fill="#fff" stroke="#dc2626"/>
+
+    <text x="150" y="263" fill="#dc2626"
+          font-weight="bold">
+      阶段二：错误提交
+    </text>
+
+    <use href="#completed" x="200" y="295"/>
+    <use href="#processing" x="320" y="295"/>
+    <use href="#completed" x="440" y="295"/>
+    <use href="#completed" x="560" y="295"/>
+    <use href="#pending" x="680" y="295"/>
+    <use href="#pending" x="800" y="295"/>
+
+    <g font-weight="bold">
+      <text x="252.5" y="320">Offset 99</text>
+      <text x="372.5" y="320">Offset 100</text>
+      <text x="492.5" y="320">Offset 101</text>
+      <text x="612.5" y="320">Offset 102</text>
+      <text x="732.5" y="320">Offset 103</text>
+      <text x="852.5" y="320">Offset 104</text>
+    </g>
+
+    <!-- 错误提交位置 -->
+    <path d="M732.5 274V293" stroke="#dc2626"
+          stroke-width="2" marker-end="url(#red)"/>
+
+    <text x="732.5" y="269" fill="#dc2626"
+          font-size="11" font-weight="bold">
+      Commit Offset 103
+    </text>
+
+    <!-- 未完成消息被跳过 -->
+    <rect x="316" y="291" width="113" height="73"
+          rx="5" fill="none" stroke="#dc2626"
+          stroke-width="2" stroke-dasharray="5 3"/>
+
+    <text x="500" y="382" fill="#dc2626"
+          font-weight="bold">
+      如果此时发生故障，从 Offset 103 恢复，可能跳过尚未完成的 Offset 100
+    </text>
+
+    <!-- 第三阶段：正确提交 -->
+    <rect x="30" y="410" width="940" height="160"
+          rx="5" fill="#fff" stroke="#16a34a"/>
+
+    <text x="150" y="433" fill="#16a34a"
+          font-weight="bold">
+      阶段三：正确提交
+    </text>
+
+    <use href="#completed" x="200" y="465"/>
+    <use href="#completed" x="320" y="465"/>
+    <use href="#completed" x="440" y="465"/>
+    <use href="#completed" x="560" y="465"/>
+    <use href="#pending" x="680" y="465"/>
+    <use href="#pending" x="800" y="465"/>
+
+    <g font-weight="bold">
+      <text x="252.5" y="490">Offset 99</text>
+      <text x="372.5" y="490">Offset 100</text>
+      <text x="492.5" y="490">Offset 101</text>
+      <text x="612.5" y="490">Offset 102</text>
+      <text x="732.5" y="490">Offset 103</text>
+      <text x="852.5" y="490">Offset 104</text>
+    </g>
+
+    <!-- 正确提交位置 -->
+    <path d="M732.5 444V463" stroke="#16a34a"
+          stroke-width="2" marker-end="url(#green)"/>
+
+    <text x="732.5" y="439" fill="#16a34a"
+          font-size="11" font-weight="bold">
+      Commit Offset 103
+    </text>
+
+    <!-- 连续完成区间 -->
+    <path d="M320 535V542H665V535"
+          fill="none" stroke="#16a34a" stroke-width="1.5"/>
+
+    <text x="492.5" y="557" fill="#166534"
+          font-weight="bold">
+      100、101、102 全部完成，允许推进 Offset
+    </text>
+
+  </g>
+</svg>

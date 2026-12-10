@@ -1,0 +1,421 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 960 650"
+     width="100%"
+     role="img" aria-labelledby="channel-layout-title channel-layout-desc"
+     font-family="Arial, sans-serif"
+     font-size="13">
+
+  <title id="channel-layout-title">Channel 底层逻辑布局</title>
+  <desc id="channel-layout-desc">hchan 引用容量为 4 且已满的环形缓冲区。recvq 为空，sendq 的 first 和 last 指向 5 个 sudog 组成的双向链表的首尾。第 1、3 个节点展开 g 和 elem 引用。</desc>
+
+  <defs>
+    <marker id="arrow-gray"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L7 4 L0 8"
+            fill="none" stroke="#64748b"/>
+    </marker>
+
+    <marker id="arrow-green"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L7 4 L0 8"
+            fill="none" stroke="#0d9488"/>
+    </marker>
+
+    <marker id="arrow-blue"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L7 4 L0 8"
+            fill="none" stroke="#3b82f6"/>
+    </marker>
+
+    <marker id="arrow-orange"
+            markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L7 4 L0 8"
+            fill="none" stroke="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== hchan ==================== -->
+
+  <rect x="20" y="20" width="220" height="610"
+        rx="8"
+        stroke="#94a3b8"
+        fill="#94a3b8" fill-opacity="0.04"/>
+
+  <text x="130" y="50"
+        text-anchor="middle"
+        font-size="20" font-weight="bold"
+        fill="currentColor">hchan</text>
+
+  <!-- 字段边框 -->
+  <g stroke="#94a3b8" fill="none">
+    <rect x="32" y="65"  width="196" height="49"/>
+    <rect x="32" y="114" width="196" height="49"/>
+
+    <rect x="32" y="163" width="196" height="49"
+          fill="#0d9488" fill-opacity="0.08"/>
+
+    <rect x="32" y="212" width="196" height="49"/>
+    <rect x="32" y="261" width="196" height="49"/>
+    <rect x="32" y="310" width="196" height="49"/>
+    <rect x="32" y="359" width="196" height="49"/>
+    <rect x="32" y="408" width="196" height="49"/>
+
+    <rect x="32" y="457" width="196" height="49"
+          fill="#3b82f6" fill-opacity="0.08"/>
+
+    <rect x="32" y="506" width="196" height="49"
+          fill="#d97706" fill-opacity="0.08"/>
+
+    <rect x="32" y="555" width="196" height="49"/>
+  </g>
+
+  <!-- 字段名称 -->
+  <g fill="currentColor" font-size="14">
+    <text x="44" y="94">qcount</text>
+    <text x="44" y="143">dataqsiz</text>
+    <text x="44" y="192">buf</text>
+    <text x="44" y="241">elemsize</text>
+    <text x="44" y="290">closed</text>
+    <text x="44" y="339">elemtype</text>
+    <text x="44" y="388">sendx</text>
+    <text x="44" y="437">recvx</text>
+    <text x="44" y="486">recvq</text>
+    <text x="44" y="535">sendq</text>
+    <text x="44" y="584">lock</text>
+  </g>
+
+  <!-- 字段值 -->
+  <g fill="#64748b"
+     text-anchor="end" font-size="12">
+    <text x="216" y="94">4</text>
+    <text x="216" y="143">4</text>
+    <text x="216" y="192">unsafe.Pointer</text>
+    <text x="216" y="241">8</text>
+    <text x="216" y="290">0</text>
+    <text x="216" y="339">*_type</text>
+    <text x="216" y="388">0</text>
+    <text x="216" y="437">0</text>
+    <text x="216" y="486">waitq</text>
+    <text x="216" y="535">waitq</text>
+    <text x="216" y="584">mutex</text>
+  </g>
+
+  <!-- ==================== Ring Buffer ==================== -->
+
+  <text x="310" y="43"
+        font-size="16" font-weight="bold"
+        fill="currentColor">buf · Ring Buffer</text>
+
+  <g stroke="#0d9488"
+     fill="#0d9488" fill-opacity="0.1">
+    <rect x="310" y="72" width="150" height="50"/>
+    <rect x="460" y="72" width="150" height="50"/>
+    <rect x="610" y="72" width="150" height="50"/>
+    <rect x="760" y="72" width="150" height="50"/>
+  </g>
+
+  <!-- 数组下标 -->
+  <g text-anchor="middle"
+     fill="#64748b" font-size="12">
+    <text x="385" y="64">0</text>
+    <text x="535" y="64">1</text>
+    <text x="685" y="64">2</text>
+    <text x="835" y="64">3</text>
+  </g>
+
+  <!-- 缓冲区数据 -->
+  <g text-anchor="middle"
+     fill="currentColor" font-size="18">
+    <text x="385" y="103">10</text>
+    <text x="535" y="103">20</text>
+    <text x="685" y="103">30</text>
+    <text x="835" y="103">40</text>
+  </g>
+
+  <!-- buf 指针 -->
+  <path d="M228 187 H270 V97 H310"
+        fill="none"
+        stroke="#0d9488" stroke-width="1.5"
+        marker-end="url(#arrow-green)"/>
+
+  <!-- 读写索引 -->
+  <path d="M385 148 V124"
+        fill="none" stroke="#64748b"
+        marker-end="url(#arrow-gray)"/>
+
+  <text x="385" y="165"
+        text-anchor="middle"
+        font-size="12" fill="currentColor">
+    sendx = recvx = 0
+  </text>
+
+  <!-- ==================== recvq ==================== -->
+
+  <rect x="310" y="230" width="160" height="100"
+        rx="5"
+        stroke="#3b82f6"
+        fill="#3b82f6" fill-opacity="0.05"/>
+
+  <text x="390" y="252"
+        text-anchor="middle"
+        font-size="14" font-weight="bold"
+        fill="#3b82f6">recvq · waitq</text>
+
+  <path d="M310 262 H470 M310 296 H470"
+        stroke="#3b82f6" stroke-opacity="0.5"/>
+
+  <g fill="currentColor">
+    <text x="325" y="283">first = nil</text>
+    <text x="325" y="317">last = nil</text>
+  </g>
+
+  <!-- recvq 结构展开 -->
+  <path d="M228 481 H260 V280 H310"
+        fill="none" stroke="#3b82f6"
+        stroke-dasharray="5 4"/>
+
+  <!-- ==================== sendq ==================== -->
+
+  <rect x="310" y="400" width="160" height="100"
+        rx="5"
+        stroke="#d97706"
+        fill="#d97706" fill-opacity="0.05"/>
+
+  <text x="390" y="422"
+        text-anchor="middle"
+        font-size="14" font-weight="bold"
+        fill="#d97706">sendq · waitq</text>
+
+  <path d="M310 432 H470 M310 466 H470"
+        stroke="#d97706" stroke-opacity="0.5"/>
+
+  <g fill="currentColor">
+    <text x="325" y="453">first</text>
+    <text x="325" y="487">last</text>
+  </g>
+
+  <!-- sendq 结构展开 -->
+  <path d="M228 530 H285 V450 H310"
+        fill="none" stroke="#d97706"
+        stroke-dasharray="5 4"/>
+
+  <!-- ==================== sudog 双向链表 ==================== -->
+
+  <text x="600" y="190"
+        text-anchor="middle"
+        font-size="14" font-weight="bold"
+        fill="#d97706">发送等待队列</text>
+
+  <!-- 链表边界 -->
+  <g text-anchor="middle"
+     fill="#64748b" font-size="11">
+    <text x="600" y="210">prev = nil</text>
+    <text x="600" y="643">next = nil</text>
+  </g>
+
+  <!-- sudog 节点 -->
+  <g stroke="#d97706"
+     fill="#d97706" fill-opacity="0.04">
+
+    <!-- 展开的节点使用较深的背景 -->
+    <rect x="540" y="220" width="120" height="44"
+          rx="5" fill-opacity="0.13"/>
+
+    <rect x="540" y="310" width="120" height="44"
+          rx="5"/>
+
+    <rect x="540" y="400" width="120" height="44"
+          rx="5" fill-opacity="0.13"/>
+
+    <rect x="540" y="490" width="120" height="44"
+          rx="5"/>
+
+    <rect x="540" y="580" width="120" height="44"
+          rx="5"/>
+  </g>
+
+  <!-- 节点名称 -->
+  <g text-anchor="middle"
+     font-size="14" fill="currentColor">
+    <text x="600" y="247">sudog 1</text>
+    <text x="600" y="337">sudog 2</text>
+    <text x="600" y="427">sudog 3</text>
+    <text x="600" y="517">sudog 4</text>
+    <text x="600" y="607">sudog 5</text>
+  </g>
+
+  <!-- next 指针：统一向下 -->
+  <g fill="none"
+     stroke="#64748b" stroke-width="1.5"
+     marker-end="url(#arrow-gray)">
+    <path d="M580 264 V310"/>
+    <path d="M580 354 V400"/>
+    <path d="M580 444 V490"/>
+    <path d="M580 534 V580"/>
+  </g>
+
+  <!-- prev 指针：统一向上 -->
+  <g fill="none"
+     stroke="#64748b" stroke-width="1.5"
+     marker-end="url(#arrow-gray)">
+    <path d="M620 310 V264"/>
+    <path d="M620 400 V354"/>
+    <path d="M620 490 V444"/>
+    <path d="M620 580 V534"/>
+  </g>
+
+  <!-- 指针方向标注 -->
+  <g font-size="11" fill="#64748b">
+    <text x="568" y="290"
+          text-anchor="end">next</text>
+    <text x="632" y="290">prev</text>
+  </g>
+
+  <!-- first 指向链表头部 -->
+  <path d="M470 449 H500 V242 H540"
+        fill="none"
+        stroke="#d97706" stroke-width="1.5"
+        marker-end="url(#arrow-orange)"/>
+
+  <!-- last 指向链表尾部 -->
+  <path d="M470 483 H500 V602 H540"
+        fill="none"
+        stroke="#d97706" stroke-width="1.5"
+        marker-end="url(#arrow-orange)"/>
+
+  <!-- ==================== 节点结构展开 ==================== -->
+
+  <text x="770" y="190"
+        text-anchor="middle"
+        font-size="12"
+        fill="#64748b">节点结构展开</text>
+
+  <!-- 展开关系：虚线，不表示指针 -->
+  <g stroke="#94a3b8"
+     stroke-dasharray="4 3"
+     fill="none">
+    <path d="M660 242 H710"/>
+    <path d="M660 422 H710"/>
+  </g>
+
+  <!-- ==================== sudog 1 详情 ==================== -->
+
+  <rect x="710" y="202" width="120" height="120"
+        rx="5"
+        stroke="#d97706"
+        fill="#d97706" fill-opacity="0.05"/>
+
+  <text x="770" y="222"
+        text-anchor="middle"
+        font-weight="bold"
+        fill="currentColor">sudog 1</text>
+
+  <g stroke="#94a3b8" stroke-opacity="0.6">
+    <path d="M710 230 H830"/>
+    <path d="M710 253 H830"/>
+    <path d="M710 276 H830"/>
+    <path d="M710 299 H830"/>
+  </g>
+
+  <g font-size="12" fill="currentColor">
+    <text x="722" y="246">g</text>
+    <text x="722" y="269">elem</text>
+    <text x="722" y="292">next</text>
+    <text x="722" y="315">prev</text>
+  </g>
+
+  <!-- G1 -->
+  <rect x="870" y="230" width="70" height="23"
+        rx="4"
+        stroke="#3b82f6"
+        fill="#3b82f6" fill-opacity="0.1"/>
+
+  <text x="905" y="246"
+        text-anchor="middle"
+        font-size="12"
+        fill="currentColor">G1</text>
+
+  <!-- 待发送数据 50 -->
+  <rect x="870" y="260" width="70" height="23"
+        rx="4"
+        stroke="#0d9488"
+        fill="#0d9488" fill-opacity="0.1"/>
+
+  <text x="905" y="276"
+        text-anchor="middle"
+        font-size="12"
+        fill="currentColor">50</text>
+
+  <!-- sudog1.g -->
+  <path d="M830 241 H870"
+        fill="none" stroke="#3b82f6"
+        marker-end="url(#arrow-blue)"/>
+
+  <!-- sudog1.elem -->
+  <path d="M830 264 H850 V271 H870"
+        fill="none" stroke="#0d9488"
+        marker-end="url(#arrow-green)"/>
+
+  <!-- ==================== sudog 3 详情 ==================== -->
+
+  <rect x="710" y="382" width="120" height="120"
+        rx="5"
+        stroke="#d97706"
+        fill="#d97706" fill-opacity="0.05"/>
+
+  <text x="770" y="402"
+        text-anchor="middle"
+        font-weight="bold"
+        fill="currentColor">sudog 3</text>
+
+  <g stroke="#94a3b8" stroke-opacity="0.6">
+    <path d="M710 410 H830"/>
+    <path d="M710 433 H830"/>
+    <path d="M710 456 H830"/>
+    <path d="M710 479 H830"/>
+  </g>
+
+  <g font-size="12" fill="currentColor">
+    <text x="722" y="426">g</text>
+    <text x="722" y="449">elem</text>
+    <text x="722" y="472">next</text>
+    <text x="722" y="495">prev</text>
+  </g>
+
+  <!-- G3 -->
+  <rect x="870" y="410" width="70" height="23"
+        rx="4"
+        stroke="#3b82f6"
+        fill="#3b82f6" fill-opacity="0.1"/>
+
+  <text x="905" y="426"
+        text-anchor="middle"
+        font-size="12"
+        fill="currentColor">G3</text>
+
+  <!-- 待发送数据 70 -->
+  <rect x="870" y="440" width="70" height="23"
+        rx="4"
+        stroke="#0d9488"
+        fill="#0d9488" fill-opacity="0.1"/>
+
+  <text x="905" y="456"
+        text-anchor="middle"
+        font-size="12"
+        fill="currentColor">70</text>
+
+  <!-- sudog3.g -->
+  <path d="M830 421 H870"
+        fill="none" stroke="#3b82f6"
+        marker-end="url(#arrow-blue)"/>
+
+  <!-- sudog3.elem -->
+  <path d="M830 444 H850 V451 H870"
+        fill="none" stroke="#0d9488"
+        marker-end="url(#arrow-green)"/>
+
+</svg>

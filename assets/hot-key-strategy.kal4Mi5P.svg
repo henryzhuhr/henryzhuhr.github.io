@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080" height="588"
+     viewBox="0 0 720 392"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">热点 Key 治理方案选型</title>
+  <desc id="desc">
+    按读热点、写热点和验证三个层次，
+    说明本地缓存、请求合并、分片计数器和限流的适用方向。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+        text-anchor: middle;
+      }
+
+      .heading { font-size: 14px; font-weight: 600; }
+      .label { font-size: 12px; }
+      .small { font-size: 11px; }
+      .branch { font-size: 10px; }
+
+      .neutral {
+        fill: #64748b;
+        fill-opacity: .04;
+        stroke: #94a3b8;
+        stroke-opacity: .6;
+      }
+
+      .read {
+        fill: #3b82f6;
+        fill-opacity: .05;
+        stroke: #3b82f6;
+        stroke-opacity: .5;
+      }
+
+      .write {
+        fill: #d97706;
+        fill-opacity: .05;
+        stroke: #d97706;
+        stroke-opacity: .5;
+      }
+
+      .verify {
+        fill: #0d9488;
+        fill-opacity: .04;
+        stroke: #0d9488;
+        stroke-opacity: .5;
+      }
+
+      .read-text { fill: #2563eb; }
+      .write-text { fill: #b45309; }
+      .verify-text { fill: #0d9488; }
+
+      .line {
+        fill: none;
+        stroke: #94a3b8;
+        stroke-width: 1.3;
+        marker-end: url(#arrow);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+        .read-text { fill: #60a5fa; }
+        .write-text { fill: #fbbf24; }
+        .verify-text { fill: #5eead4; }
+      }
+    </style>
+  </defs>
+
+  <!-- Entry -->
+  <rect x="230" y="8" width="260" height="38"
+        rx="6" class="neutral"/>
+
+  <text x="360" y="31" class="heading">
+    识别热点 Key 与资源瓶颈
+  </text>
+
+  <path d="M360 46 V62 H180 V82" class="line"/>
+  <path d="M360 62 H540 V82" class="line"/>
+
+  <!-- Read hot key -->
+  <rect x="8" y="82" width="344" height="42"
+        rx="5" class="read"/>
+
+  <text x="180" y="108" class="heading read-text">
+    读热点
+  </text>
+
+  <path d="M180 124 V142" class="line"/>
+
+  <rect x="28" y="142" width="304" height="38"
+        rx="5" class="neutral"/>
+
+  <text x="180" y="166" class="label">
+    是否允许陈旧读取？
+  </text>
+
+  <path d="M180 180 V198 H91 V220" class="line"/>
+  <path d="M180 198 H269 V220" class="line"/>
+
+  <text x="79" y="212" text-anchor="end"
+        class="branch verify-text">允许</text>
+
+  <text x="281" y="212" text-anchor="start"
+        class="branch">不允许</text>
+
+  <rect x="8" y="220" width="166" height="64"
+        rx="5" class="read"/>
+
+  <text x="91" y="244" class="label">
+    L1 本地缓存
+  </text>
+
+  <text x="91" y="265" class="small">
+    读副本 / 逻辑副本
+  </text>
+
+  <rect x="186" y="220" width="166" height="64"
+        rx="5" class="read"/>
+
+  <text x="269" y="244" class="label">
+    请求合并
+  </text>
+
+  <text x="269" y="265" class="small">
+    受控加载与限流
+  </text>
+
+  <!-- Write hot key -->
+  <rect x="368" y="82" width="344" height="42"
+        rx="5" class="write"/>
+
+  <text x="540" y="108" class="heading write-text">
+    写热点
+  </text>
+
+  <path d="M540 124 V142" class="line"/>
+
+  <rect x="388" y="142" width="304" height="38"
+        rx="5" class="neutral"/>
+
+  <text x="540" y="166" class="label">
+    业务操作是否可拆分？
+  </text>
+
+  <path d="M540 180 V198 H451 V220" class="line"/>
+  <path d="M540 198 H629 V220" class="line"/>
+
+  <text x="439" y="212" text-anchor="end"
+        class="branch verify-text">可以</text>
+
+  <text x="641" y="212" text-anchor="start"
+        class="branch">不可以</text>
+
+  <rect x="368" y="220" width="166" height="64"
+        rx="5" class="write"/>
+
+  <text x="451" y="244" class="label">
+    分片计数器
+  </text>
+
+  <text x="451" y="265" class="small">
+    增量合并 / 异步
+  </text>
+
+  <rect x="546" y="220" width="166" height="64"
+        rx="5" class="write"/>
+
+  <text x="629" y="244" class="label">
+    单点容量优化
+  </text>
+
+  <text x="629" y="265" class="small">
+    限流 / 业务重构
+  </text>
+
+  <!-- Convergence -->
+  <path d="M91 284 V302 H629 V284
+           M269 284 V302
+           M451 284 V302"
+        fill="none" stroke="#94a3b8"
+        stroke-width="1.3"/>
+
+  <path d="M360 302 V322" class="line"/>
+
+  <!-- Validation -->
+  <rect x="8" y="322" width="704" height="58"
+        rx="6" class="verify"/>
+
+  <text x="360" y="343" class="heading verify-text">
+    治理效果验证
+  </text>
+
+  <text x="360" y="364" class="small">
+    节点负载 · P99 · 回源压力 · 一致性 · 故障恢复
+  </text>
+</svg>

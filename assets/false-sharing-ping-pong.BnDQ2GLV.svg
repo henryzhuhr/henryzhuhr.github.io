@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="680" height="350" viewBox="0 0 680 350"
+     role="img" aria-labelledby="fs-title fs-desc"
+     font-family="Arial, 'Microsoft YaHei', sans-serif" fill="#1e293b">
+
+  <title id="fs-title">伪共享：两个核心写同一缓存行中的不同变量</title>
+  <desc id="fs-desc">Core 0 修改 a、Core 1 修改 b，a 与 b 位于同一缓存行；两个 L1 各自持有该行的副本，写操作使对方副本失效，缓存行在两个核心之间反复转移。</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+    <marker id="red-arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="350" fill="#ffffff"/>
+
+  <!-- CPU Core 0 -->
+  <rect x="35" y="15" width="250" height="65" rx="8"
+        fill="#f1f5f9" stroke="#64748b"/>
+  <text x="160" y="40" text-anchor="middle"
+        font-size="16" font-weight="bold">CPU Core 0</text>
+  <text x="160" y="63" text-anchor="middle"
+        font-size="13">Goroutine 1</text>
+
+  <!-- CPU Core 1 -->
+  <rect x="395" y="15" width="250" height="65" rx="8"
+        fill="#f1f5f9" stroke="#64748b"/>
+  <text x="520" y="40" text-anchor="middle"
+        font-size="16" font-weight="bold">CPU Core 1</text>
+  <text x="520" y="63" text-anchor="middle"
+        font-size="13">Goroutine 2</text>
+
+  <!-- Write operations -->
+  <path d="M160 80 V120" stroke="#64748b"
+        marker-end="url(#arrow)"/>
+  <text x="172" y="105" font-size="13">Write a</text>
+
+  <path d="M520 80 V120" stroke="#64748b"
+        marker-end="url(#arrow)"/>
+  <text x="532" y="105" font-size="13">Write b</text>
+
+  <!-- CPU 0 Cache -->
+  <g transform="translate(35,120)">
+    <rect width="250" height="112" rx="6"
+          fill="#f8fafc" stroke="#64748b"/>
+    <text x="125" y="21" text-anchor="middle"
+          font-size="13">L1 Cache</text>
+
+    <rect x="12" y="32" width="45" height="38"
+          fill="#dbeafe" stroke="#3b82f6"/>
+    <rect x="57" y="32" width="45" height="38"
+          fill="#fef3c7" stroke="#d97706"/>
+    <rect x="102" y="32" width="136" height="38"
+          fill="#e2e8f0" stroke="#94a3b8"/>
+
+    <g text-anchor="middle" font-size="14">
+      <text x="34.5" y="56">a</text>
+      <text x="79.5" y="56">b</text>
+      <text x="170" y="56" font-size="12">Other Data</text>
+    </g>
+
+    <text x="125" y="93" text-anchor="middle"
+          font-size="12" fill="#16a34a">Modified (M)</text>
+  </g>
+
+  <!-- CPU 1 Cache -->
+  <g transform="translate(395,120)">
+    <rect width="250" height="112" rx="6"
+          fill="#f8fafc" stroke="#64748b"/>
+    <text x="125" y="21" text-anchor="middle"
+          font-size="13">L1 Cache</text>
+
+    <rect x="12" y="32" width="45" height="38"
+          fill="#dbeafe" stroke="#3b82f6"/>
+    <rect x="57" y="32" width="45" height="38"
+          fill="#fef3c7" stroke="#d97706"/>
+    <rect x="102" y="32" width="136" height="38"
+          fill="#e2e8f0" stroke="#94a3b8"/>
+
+    <g text-anchor="middle" font-size="14">
+      <text x="34.5" y="56">a</text>
+      <text x="79.5" y="56">b</text>
+      <text x="170" y="56" font-size="12">Other Data</text>
+    </g>
+
+    <text x="125" y="93" text-anchor="middle"
+          font-size="12" fill="#dc2626">Invalid (I)</text>
+  </g>
+
+  <!-- Cache Line Ping-Pong -->
+  <path d="M292 165 H388"
+        stroke="#dc2626" stroke-width="1.5"
+        stroke-dasharray="5 3"
+        marker-end="url(#red-arrow)"/>
+
+  <path d="M388 181 H292"
+        stroke="#dc2626" stroke-width="1.5"
+        stroke-dasharray="5 3"
+        marker-end="url(#red-arrow)"/>
+
+  <text x="340" y="252" text-anchor="middle"
+        font-size="13" fill="#dc2626">
+    Cache Line Ping-Pong
+  </text>
+
+  <!-- Shared Memory -->
+  <path d="M160 232 V273 H520 V232 M340 273 V289"
+        fill="none" stroke="#64748b"/>
+
+  <rect x="200" y="289" width="280" height="45" rx="6"
+        fill="#f1f5f9" stroke="#64748b"/>
+
+  <text x="340" y="317" text-anchor="middle"
+        font-size="15">Shared Memory</text>
+</svg>

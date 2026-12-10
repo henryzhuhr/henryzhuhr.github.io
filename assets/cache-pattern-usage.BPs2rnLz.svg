@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1140" height="600"
+     viewBox="0 0 760 400"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">Redis 缓存模式的工程使用情况</title>
+  <desc id="desc">
+    对七种常见缓存模式进行一至五级定性评价，
+    不代表实际市场占有率或行业统计数据。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+        font-size: 12px;
+      }
+
+      .title {
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .subtitle {
+        font-size: 11px;
+        fill: #64748b;
+      }
+
+      .name {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .secondary {
+        font-size: 10px;
+        fill: #64748b;
+      }
+
+      .status {
+        font-size: 11px;
+      }
+
+      .axis {
+        font-size: 11px;
+        fill: #64748b;
+        text-anchor: middle;
+      }
+
+      .grid {
+        stroke: #94a3b8;
+        stroke-opacity: .25;
+        stroke-dasharray: 3 4;
+      }
+
+      .track {
+        fill: #94a3b8;
+        fill-opacity: .12;
+      }
+
+      .bar {
+        fill: #0d9488;
+      }
+
+      .level-5 { fill-opacity: 1; }
+      .level-4 { fill-opacity: .88; }
+      .level-3 { fill-opacity: .76; }
+      .level-2 { fill-opacity: .64; }
+      .level-1 { fill-opacity: .52; }
+
+      .value {
+        fill: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        text-anchor: end;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+
+        .subtitle,
+        .secondary,
+        .axis {
+          fill: #94a3b8;
+        }
+
+        .value { fill: #ffffff; }
+        .track { fill-opacity: .16; }
+      }
+    </style>
+
+    <!-- 每一级对应 68 个坐标单位 -->
+    <g id="bar-track">
+      <rect width="340" height="24"
+            rx="4" class="track"/>
+    </g>
+  </defs>
+
+  <!-- 标题 -->
+  <text x="16" y="26" class="title">
+    Redis 缓存模式的工程使用情况
+  </text>
+
+  <text x="16" y="48" class="subtitle">
+    Qualitative Assessment of Cache Patterns
+  </text>
+
+  <!-- 网格线 -->
+  <g class="grid">
+    <path d="M240 66V350"/>
+    <path d="M308 66V350"/>
+    <path d="M376 66V350"/>
+    <path d="M444 66V350"/>
+    <path d="M512 66V350"/>
+    <path d="M580 66V350"/>
+  </g>
+
+  <!-- Cache Aside -->
+  <g transform="translate(0 76)">
+    <text x="16" y="9" class="name">
+      Cache Aside
+    </text>
+    <text x="16" y="24" class="secondary">
+      旁路缓存
+    </text>
+
+    <use href="#bar-track" x="240"/>
+    <rect x="240" width="340" height="24"
+          rx="4" class="bar level-5"/>
+
+    <text x="570" y="16" class="value">5</text>
+    <text x="594" y="16" class="status">
+      非常常用
+    </text>
+  </g>
+
+  <!-- Multi-Level Cache -->
+  <g transform="translate(0 116)">
+    <text x="16" y="9" class="name">
+      Multi-Level Cache
+    </text>
+    <text x="16" y="24" class="secondary">
+      多级缓存
+    </text>
+
+    <use href="#bar-track" x="240"/>
+    <rect x="240" width="272" height="24"
+          rx="4" class="bar level-4"/>
+
+    <text x="502" y="16" class="value">4</text>
+    <text x="594" y="16" class="status">
+      高并发常用
+    </text>
+  </g>
+
+  <!-- Read Through -->
+  <g transform="translate(0 156)">
+    <text x="16" y="9" class="name">
+      Read Through
+    </text>
+    <text x="16" y="24" class="secondary">
+      读穿透缓存
+    </text>
+
+    <use href="#bar-track" x="240"/>
+    <rect x="240" width="204" height="24"
+          rx="4" class="bar level-3"/>
+
+    <text x="434" y="16" class="value">3</text>
+    <text x="594" y="16" class="status">
+      框架中常用
+    </text>
+  </g>
+
+  <!-- Refresh Ahead -->
+  <g transform="translate(0 196)">
+    <text x="16" y="9" class="name">
+      Refresh Ahead
+    </text>
+    <text x="16" y="24" class="secondary">
+      提前刷新
+    </text>
+
+    <use href="#bar-track" x="240"/>
+    <rect x="240" width="204" height="24"
+          rx="4" class="bar level-3"/>
+
+    <text x="434" y="16" class="value">3</text>
+    <text x="594" y="16" class="status">
+      热点治理常用
+    </text>
+  </g>
+
+  <!-- Stale While Revalidate -->
+  <g transform="translate(0 236)">
+    <text x="16" y="9" class="name">
+      Stale While Revalidate
+    </text>
+    <text x="16" y="24" class="secondary">
+      旧值返回与异步刷新
+    </text>
+
+    <use href="#bar-track" x="240"/>
+    <rect x="240" width="204" height="24"
+          rx="4" class="bar level-3"/>
+
+    <text x="434" y="16" class="value">3</text>
+    <text x="594" y="16" class="status">
+      特定场景常用
+    </text>
+  </g>
+
+  <!-- Write Through -->
+  <g transform="translate(0 276)">
+    <text x="16" y="9" class="name">
+      Write Through
+    </text>
+    <text x="16" y="24" class="secondary">
+      同步直写缓存
+    </text>
+
+    <use href="#bar-track" x="240"/>
+    <rect x="240" width="136" height="24"
+          rx="4" class="bar level-2"/>
+
+    <text x="366" y="16" class="value">2</text>
+    <text x="594" y="16" class="status">
+      相对较少
+    </text>
+  </g>
+
+  <!-- Write Behind -->
+  <g transform="translate(0 316)">
+    <text x="16" y="9" class="name">
+      Write Behind
+    </text>
+    <text x="16" y="24" class="secondary">
+      异步回写缓存
+    </text>
+
+    <use href="#bar-track" x="240"/>
+    <rect x="240" width="68" height="24"
+          rx="4" class="bar level-1"/>
+
+    <text x="298" y="16" class="value">1</text>
+    <text x="594" y="16" class="status">
+      特定业务使用
+    </text>
+  </g>
+
+  <!-- 横坐标 -->
+  <g class="axis">
+    <text x="240" y="366">0</text>
+    <text x="308" y="366">1</text>
+    <text x="376" y="366">2</text>
+    <text x="444" y="366">3</text>
+    <text x="512" y="366">4</text>
+    <text x="580" y="366">5</text>
+  </g>
+
+  <!-- 说明 -->
+  <text x="16" y="390" class="secondary">
+    注：工程实践中的定性评价，并非行业统计数据。
+  </text>
+</svg>

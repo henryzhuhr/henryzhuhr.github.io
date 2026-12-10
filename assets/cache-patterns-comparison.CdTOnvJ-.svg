@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080" height="669"
+     viewBox="0 0 720 446"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">四种缓存模式对比</title>
+  <desc id="desc">
+    对比 Cache Aside、Read Through、Write Through
+    和 Write Behind 的主要访问路径与职责划分。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6"
+            refX="5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"/>
+    </marker>
+
+    <marker id="async-arrow" markerWidth="6" markerHeight="6"
+            refX="5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#d97706"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+      }
+
+      .title { font-size: 16px; font-weight: 600; }
+      .subtitle { font-size: 11px; fill: #64748b; }
+      .label { font-size: 12px; }
+      .small { font-size: 10px; }
+      .note { font-size: 10.5px; fill: #64748b; }
+      .async-label { font-size: 9px; fill: #d97706; }
+
+      .panel {
+        fill: #64748b;
+        fill-opacity: .025;
+        stroke: #94a3b8;
+        stroke-opacity: .5;
+      }
+
+      .app {
+        fill: #3b82f6;
+        fill-opacity: .07;
+        stroke: #3b82f6;
+        stroke-opacity: .5;
+      }
+
+      .cache {
+        fill: #ef4444;
+        fill-opacity: .05;
+        stroke: #ef4444;
+        stroke-opacity: .45;
+      }
+
+      .database {
+        fill: #0d9488;
+        fill-opacity: .06;
+        stroke: #0d9488;
+        stroke-opacity: .5;
+      }
+
+      .access {
+        fill: #8b5cf6;
+        fill-opacity: .06;
+        stroke: #8b5cf6;
+        stroke-opacity: .5;
+      }
+
+      .line {
+        fill: none;
+        stroke: #94a3b8;
+        stroke-width: 1.2;
+        marker-end: url(#arrow);
+      }
+
+      .async {
+        fill: none;
+        stroke: #d97706;
+        stroke-width: 1.2;
+        stroke-dasharray: 4 3;
+        marker-end: url(#async-arrow);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+        .subtitle, .note { fill: #94a3b8; }
+        .async-label { fill: #fbbf24; }
+      }
+    </style>
+
+    <!-- Reusable nodes -->
+    <g id="app-node">
+      <rect x="112" y="57" width="120" height="28"
+            rx="4" class="app"/>
+      <text x="172" y="75" text-anchor="middle"
+            class="label">业务应用</text>
+    </g>
+
+    <g id="storage-nodes">
+      <rect x="24" y="136" width="116" height="32"
+            rx="4" class="cache"/>
+      <text x="82" y="156" text-anchor="middle"
+            class="label">Redis</text>
+
+      <rect x="204" y="136" width="116" height="32"
+            rx="4" class="database"/>
+      <text x="262" y="156" text-anchor="middle"
+            class="label">Database</text>
+    </g>
+  </defs>
+
+  <!-- Cache Aside -->
+  <g transform="translate(8 8)">
+    <rect width="344" height="210" rx="8" class="panel"/>
+
+    <text x="16" y="24" class="title">Cache Aside</text>
+    <text x="16" y="43" class="subtitle">
+      应用负责缓存访问与回填
+    </text>
+
+    <use href="#app-node"/>
+    <use href="#storage-nodes"/>
+
+    <path d="M172 85 V105 H82 V136" class="line"/>
+    <path d="M172 105 H262 V136" class="line"/>
+
+    <text x="82" y="121" text-anchor="middle"
+          class="small">读缓存</text>
+    <text x="262" y="121" text-anchor="middle"
+          class="small">回源</text>
+
+    <text x="172" y="193" text-anchor="middle"
+          class="note">未命中：查询 DB，再回填 Redis</text>
+  </g>
+
+  <!-- Read Through -->
+  <g transform="translate(368 8)">
+    <rect width="344" height="210" rx="8" class="panel"/>
+
+    <text x="16" y="24" class="title">Read Through</text>
+    <text x="16" y="43" class="subtitle">
+      缓存访问层封装读取逻辑
+    </text>
+
+    <use href="#app-node"/>
+    <use href="#storage-nodes"/>
+
+    <rect x="102" y="96" width="140" height="25"
+          rx="4" class="access"/>
+    <text x="172" y="112" text-anchor="middle"
+          class="label">缓存访问层</text>
+
+    <path d="M172 85 V96" class="line"/>
+    <path d="M172 121 V128 H82 V136" class="line"/>
+    <path d="M172 128 H262 V136" class="line"/>
+
+    <text x="172" y="193" text-anchor="middle"
+          class="note">未命中：访问层负责回源与回填</text>
+  </g>
+
+  <!-- Write Through -->
+  <g transform="translate(8 228)">
+    <rect width="344" height="210" rx="8" class="panel"/>
+
+    <text x="16" y="24" class="title">Write Through</text>
+    <text x="16" y="43" class="subtitle">
+      统一写入层协调同步写入
+    </text>
+
+    <use href="#app-node"/>
+    <use href="#storage-nodes"/>
+
+    <rect x="102" y="96" width="140" height="25"
+          rx="4" class="access"/>
+    <text x="172" y="112" text-anchor="middle"
+          class="label">统一写入层</text>
+
+    <path d="M172 85 V96" class="line"/>
+    <path d="M172 121 V128 H82 V136" class="line"/>
+    <path d="M172 128 H262 V136" class="line"/>
+
+    <text x="172" y="193" text-anchor="middle"
+          class="note">同步写入仍存在部分失败风险</text>
+  </g>
+
+  <!-- Write Behind -->
+  <g transform="translate(368 228)">
+    <rect width="344" height="210" rx="8" class="panel"/>
+
+    <text x="16" y="24" class="title">Write Behind</text>
+    <text x="16" y="43" class="subtitle">
+      前台接受写入，后台异步持久化
+    </text>
+
+    <use href="#app-node"/>
+    <use href="#storage-nodes"/>
+
+    <path d="M172 85 V105 H82 V136" class="line"/>
+
+    <text x="172" y="120" text-anchor="middle"
+          class="small">写入缓存层</text>
+
+    <path d="M140 152 H204" class="async"/>
+
+    <text x="172" y="146" text-anchor="middle"
+          class="async-label">异步</text>
+
+    <text x="172" y="193" text-anchor="middle"
+          class="note">需要保障待写数据的可靠性</text>
+  </g>
+</svg>

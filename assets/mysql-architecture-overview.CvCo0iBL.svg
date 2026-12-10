@@ -1,0 +1,238 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="1080"
+     viewBox="0 0 1000 1080">
+
+  <defs>
+    <style>
+      text {
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        fill: #1e293b;
+      }
+      .title { font-size: 26px; font-weight: bold; }
+      .heading { font-size: 20px; font-weight: bold; }
+      .module { font-size: 16px; font-weight: bold; }
+      .desc { font-size: 14px; fill: #475569; }
+      .label { font-size: 13px; fill: #64748b; }
+      .arrow {
+        stroke: #94a3b8;
+        stroke-width: 2;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1000" height="1080" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="500" y="40" text-anchor="middle" class="title">
+    MySQL 底层架构与知识体系
+  </text>
+
+  <!-- 应用层 -->
+  <rect x="40" y="65" width="920" height="80"
+        rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+
+  <text x="500" y="95" text-anchor="middle" class="heading">
+    应用层 Application
+  </text>
+
+  <text x="500" y="123" text-anchor="middle" class="desc">
+    Java / JDBC / MyBatis / ORM / 数据库连接池
+  </text>
+
+  <path d="M500 145 V180" class="arrow"/>
+
+  <!-- Server 层 -->
+  <rect x="40" y="185" width="920" height="200"
+        rx="10" fill="#eff6ff" stroke="#2563eb"
+        stroke-width="1.5"/>
+
+  <text x="65" y="218" class="heading">Server 层</text>
+
+  <text x="935" y="218" text-anchor="end" class="label">
+    01 / 03 / 04 / 05 / 07 / 08
+  </text>
+
+  <!-- 连接管理 -->
+  <rect x="65" y="235" width="280" height="55"
+        rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="205" y="268" text-anchor="middle" class="module">
+    连接管理 / 权限认证
+  </text>
+
+  <!-- SQL 解析 -->
+  <rect x="360" y="235" width="280" height="55"
+        rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="500" y="268" text-anchor="middle" class="module">
+    SQL 解析 / 预处理
+  </text>
+
+  <!-- 查询优化器 -->
+  <rect x="655" y="235" width="280" height="55"
+        rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="795" y="268" text-anchor="middle" class="module">
+    查询优化器 Optimizer
+  </text>
+
+  <!-- 执行器 -->
+  <rect x="65" y="305" width="280" height="55"
+        rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="205" y="338" text-anchor="middle" class="module">
+    SQL 执行器 Executor
+  </text>
+
+  <!-- binlog -->
+  <rect x="360" y="305" width="280" height="55"
+        rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="500" y="338" text-anchor="middle" class="module">
+    binlog / 事务协调
+  </text>
+
+  <!-- MDL -->
+  <rect x="655" y="305" width="280" height="55"
+        rx="6" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="795" y="338" text-anchor="middle" class="module">
+    MDL / 隔离级别配置
+  </text>
+
+  <!-- Handler API -->
+  <path d="M500 385 V440" class="arrow"/>
+
+  <rect x="370" y="397" width="260" height="28"
+        rx="5" fill="#ffffff"/>
+
+  <text x="500" y="416" text-anchor="middle" class="desc">
+    Handler API 存储引擎接口
+  </text>
+
+  <!-- 存储引擎层 -->
+  <rect x="40" y="445" width="920" height="370"
+        rx="10" fill="#f0fdf4" stroke="#16a34a"
+        stroke-width="1.5"/>
+
+  <text x="65" y="480" class="heading">
+    存储引擎层 InnoDB
+  </text>
+
+  <!-- 事务与并发 -->
+  <rect x="65" y="500" width="425" height="135"
+        rx="8" fill="#dcfce7" stroke="#86efac"/>
+
+  <text x="85" y="530" class="module">
+    03 事务与并发 / 04 锁机制
+  </text>
+
+  <text x="85" y="558" class="desc">
+    ACID / 事务隔离级别
+  </text>
+
+  <text x="85" y="583" class="desc">
+    MVCC / Read View / undo 版本链
+  </text>
+
+  <text x="85" y="608" class="desc">
+    Record Lock / Gap Lock / Next-Key Lock
+  </text>
+
+  <!-- 数据访问与组织 -->
+  <rect x="510" y="500" width="425" height="135"
+        rx="8" fill="#dcfce7" stroke="#86efac"/>
+
+  <text x="530" y="530" class="module">
+    02 存储与索引
+  </text>
+
+  <text x="530" y="558" class="desc">
+    B+ Tree / 聚簇索引 / 二级索引
+  </text>
+
+  <text x="530" y="583" class="desc">
+    表空间 / 段 / 区 / 页 / 行
+  </text>
+
+  <text x="530" y="608" class="desc">
+    回表 / 覆盖索引 / 页分裂 / 页合并
+  </text>
+
+  <!-- 内存管理 -->
+  <rect x="65" y="655" width="425" height="135"
+        rx="8" fill="#dcfce7" stroke="#86efac"/>
+
+  <text x="85" y="685" class="module">
+    06 内存管理
+  </text>
+
+  <text x="85" y="713" class="desc">
+    Buffer Pool / Change Buffer
+  </text>
+
+  <text x="85" y="738" class="desc">
+    Free List / LRU List / Flush List
+  </text>
+
+  <text x="85" y="763" class="desc">
+    脏页管理 / 预读 / 缓存淘汰
+  </text>
+
+  <!-- 日志与持久化 -->
+  <rect x="510" y="655" width="425" height="135"
+        rx="8" fill="#dcfce7" stroke="#86efac"/>
+
+  <text x="530" y="685" class="module">
+    05 日志与恢复
+  </text>
+
+  <text x="530" y="713" class="desc">
+    redo log / undo log / WAL
+  </text>
+
+  <text x="530" y="738" class="desc">
+    Checkpoint / Doublewrite
+  </text>
+
+  <text x="530" y="763" class="desc">
+    崩溃恢复 / 两阶段提交参与
+  </text>
+
+  <!-- 操作系统层 -->
+  <path d="M500 815 V850" class="arrow"/>
+
+  <rect x="40" y="855" width="920" height="75"
+        rx="10" fill="#fff7ed" stroke="#ea580c"/>
+
+  <text x="500" y="885" text-anchor="middle" class="heading">
+    操作系统层 Operating System
+  </text>
+
+  <text x="500" y="912" text-anchor="middle" class="desc">
+    文件系统 / Page Cache / Direct I/O / fsync
+  </text>
+
+  <!-- 物理存储层 -->
+  <path d="M500 930 V960" class="arrow"/>
+
+  <rect x="40" y="965" width="920" height="75"
+        rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+
+  <text x="500" y="995" text-anchor="middle" class="heading">
+    物理存储层 Physical Storage
+  </text>
+
+  <text x="500" y="1022" text-anchor="middle" class="desc">
+    SSD / HDD / 数据文件 / redo log / undo tablespace / binlog
+  </text>
+
+  <!-- 跨层知识说明 -->
+  <text x="500" y="1065" text-anchor="middle" class="label">
+    07 性能优化：跨层综合应用 ｜ 08 高可用架构：实例与集群级扩展
+  </text>
+
+</svg>

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1060" height="450" viewBox="0 0 1060 450">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#64748b"/>
+    </marker>
+    <marker id="green" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#16a34a"/>
+    </marker>
+
+    <!-- Partition -->
+    <g id="partition">
+      <rect width="180" height="70" rx="5"
+            fill="#dbeafe" stroke="#2563eb"/>
+    </g>
+
+    <!-- FIFO Queue -->
+    <g id="queue">
+      <rect width="230" height="70" rx="5"
+            fill="#f1f5f9" stroke="#94a3b8"/>
+      <g fill="#fff" stroke="#94a3b8">
+        <rect x="10" y="30" width="60" height="30" rx="3"/>
+        <rect x="85" y="30" width="60" height="30" rx="3"/>
+        <rect x="160" y="30" width="60" height="30" rx="3"/>
+      </g>
+    </g>
+
+    <!-- Worker -->
+    <g id="worker">
+      <rect width="145" height="70" rx="5"
+            fill="#dcfce7" stroke="#16a34a"/>
+    </g>
+  </defs>
+
+  <g font-family="sans-serif" font-size="13"
+     text-anchor="middle" fill="#334155">
+
+    <!-- 背景 -->
+    <rect x="10" y="10" width="1040" height="430"
+          rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <text x="530" y="35" font-size="17" font-weight="bold">
+      分区之间并行，分区内部串行
+    </text>
+
+    <!-- Kafka 边界 -->
+    <rect x="30" y="55" width="220" height="330"
+          rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+
+    <text x="140" y="78" font-weight="bold"
+          fill="#1d4ed8">Kafka Broker</text>
+
+    <!-- Consumer 边界 -->
+    <rect x="275" y="55" width="755" height="330"
+          rx="6" fill="#fff" stroke="#94a3b8"/>
+
+    <text x="652" y="78" font-weight="bold">
+      Consumer Process
+    </text>
+
+    <!-- Partition -->
+    <use href="#partition" x="50" y="100"/>
+    <use href="#partition" x="50" y="200"/>
+    <use href="#partition" x="50" y="300"/>
+
+    <g font-weight="bold" fill="#1d4ed8">
+      <text x="140" y="126">Partition 0</text>
+      <text x="140" y="226">Partition 1</text>
+      <text x="140" y="326">Partition 2</text>
+    </g>
+
+    <text x="140" y="150">M0 → M1 → M2</text>
+    <text x="140" y="250">M3 → M4 → M5</text>
+    <text x="140" y="350">M6 → M7 → M8</text>
+
+    <!-- Consumer Poll -->
+    <rect x="295" y="100" width="145" height="270"
+          rx="5" fill="#dbeafe" stroke="#2563eb"/>
+
+    <text x="367" y="215" font-weight="bold">Consumer.poll()</text>
+    <text x="367" y="238">Dispatcher</text>
+    <text x="367" y="258" font-size="11">按 Partition 分发</text>
+
+    <!-- 拉取消息 -->
+    <g stroke="#64748b" marker-end="url(#arrow)">
+      <path d="M230 135H293"/>
+      <path d="M230 235H293"/>
+      <path d="M230 335H293"/>
+    </g>
+
+    <!-- FIFO Queue -->
+    <use href="#queue" x="490" y="100"/>
+    <use href="#queue" x="490" y="200"/>
+    <use href="#queue" x="490" y="300"/>
+
+    <g font-weight="bold">
+      <text x="605" y="120">FIFO Queue 0</text>
+      <text x="605" y="220">FIFO Queue 1</text>
+      <text x="605" y="320">FIFO Queue 2</text>
+    </g>
+
+    <text x="530" y="150">M2</text>
+    <text x="605" y="150">M1</text>
+    <text x="680" y="150">M0</text>
+
+    <text x="530" y="250">M5</text>
+    <text x="605" y="250">M4</text>
+    <text x="680" y="250">M3</text>
+
+    <text x="530" y="350">M8</text>
+    <text x="605" y="350">M7</text>
+    <text x="680" y="350">M6</text>
+
+    <!-- Dispatcher → Queue -->
+    <g stroke="#64748b" marker-end="url(#arrow)">
+      <path d="M440 135H488"/>
+      <path d="M440 235H488"/>
+      <path d="M440 335H488"/>
+    </g>
+
+    <!-- Worker -->
+    <use href="#worker" x="775" y="100"/>
+    <use href="#worker" x="775" y="200"/>
+    <use href="#worker" x="775" y="300"/>
+
+    <g fill="#166534" font-weight="bold">
+      <text x="847" y="125">Worker 0</text>
+      <text x="847" y="225">Worker 1</text>
+      <text x="847" y="325">Worker 2</text>
+    </g>
+
+    <g fill="#166534" font-size="11">
+      <text x="847" y="145">M0 → M1 → M2</text>
+      <text x="847" y="245">M3 → M4 → M5</text>
+      <text x="847" y="345">M6 → M7 → M8</text>
+    </g>
+
+    <!-- Queue → Worker -->
+    <g stroke="#16a34a" marker-end="url(#green)">
+      <path d="M720 145H773"/>
+      <path d="M720 245H773"/>
+      <path d="M720 345H773"/>
+    </g>
+
+    <!-- 分区间并行 -->
+    <path d="M945 100H960V370H945"
+          fill="none" stroke="#16a34a" stroke-width="1.5"/>
+
+    <text x="988" y="235" fill="#16a34a"
+          font-weight="bold"
+          transform="rotate(90 988 235)">
+      不同 Partition 并行处理
+    </text>
+
+    <!-- 最终说明 -->
+    <rect x="30" y="400" width="1000" height="25"
+          rx="4" fill="#dcfce7" stroke="#16a34a"/>
+
+    <text x="530" y="417" fill="#166534"
+          font-weight="bold">
+      Partition 内部 FIFO 串行执行，不同 Partition 之间互不阻塞
+    </text>
+
+  </g>
+</svg>

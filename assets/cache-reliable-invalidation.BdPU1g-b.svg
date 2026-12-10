@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080" height="825"
+     viewBox="0 0 720 550"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">缓存一致性与可靠失效架构</title>
+  <desc id="desc">
+    数据库变更通过 CDC 或事务 Outbox 产生事件，
+    消费者可靠接管事件并登记失效任务，
+    独立执行器负责缓存失效、重试和故障恢复。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/>
+    </marker>
+
+    <marker id="ack-arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#d97706"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+      }
+
+      .title { font-size: 14px; font-weight: 600; }
+      .heading { font-size: 13px; font-weight: 600; }
+      .label { font-size: 13px; }
+      .detail { font-size: 11px; fill: #64748b; }
+      .small { font-size: 10px; fill: #64748b; }
+      .ack-label { font-size: 10px; fill: #b45309; }
+
+      .app {
+        fill: #3b82f6;
+        fill-opacity: .06;
+        stroke: #3b82f6;
+        stroke-opacity: .5;
+      }
+
+      .database {
+        fill: #0d9488;
+        fill-opacity: .04;
+        stroke: #0d9488;
+        stroke-opacity: .5;
+      }
+
+      .cache {
+        fill: #ef4444;
+        fill-opacity: .04;
+        stroke: #ef4444;
+        stroke-opacity: .5;
+      }
+
+      .event {
+        fill: #8b5cf6;
+        fill-opacity: .05;
+        stroke: #8b5cf6;
+        stroke-opacity: .5;
+      }
+
+      .task {
+        fill: #d97706;
+        fill-opacity: .04;
+        stroke: #d97706;
+        stroke-opacity: .5;
+      }
+
+      .support {
+        fill: #64748b;
+        fill-opacity: .04;
+        stroke: #94a3b8;
+        stroke-opacity: .5;
+      }
+
+      .line {
+        fill: none;
+        stroke: #94a3b8;
+        stroke-width: 1.3;
+        marker-end: url(#arrow);
+      }
+
+      .ack {
+        fill: none;
+        stroke: #d97706;
+        stroke-width: 1.2;
+        stroke-dasharray: 4 3;
+        marker-end: url(#ack-arrow);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+        .detail, .small { fill: #94a3b8; }
+        .ack-label { fill: #fbbf24; }
+      }
+    </style>
+  </defs>
+
+  <!-- Application -->
+  <rect x="244" y="8" width="232" height="36"
+        rx="6" class="app"/>
+  <text x="360" y="30" text-anchor="middle"
+        class="title">业务应用</text>
+
+  <path d="M360 44 V66" class="line"/>
+
+  <!-- Database transaction boundary -->
+  <rect x="16" y="66" width="494" height="84"
+        rx="7" class="database"/>
+
+  <text x="32" y="85" class="heading">数据库事务</text>
+
+  <rect x="32" y="96" width="220" height="40"
+        rx="5" class="database"/>
+  <text x="142" y="120" text-anchor="middle"
+        class="label">业务数据</text>
+
+  <rect x="274" y="96" width="220" height="40"
+        rx="5" class="database"/>
+  <text x="384" y="120" text-anchor="middle"
+        class="label">Outbox（可选）</text>
+
+  <!-- Cache -->
+  <rect x="558" y="66" width="146" height="84"
+        rx="7" class="cache"/>
+
+  <text x="631" y="103" text-anchor="middle"
+        class="title">Redis Cache</text>
+  <text x="631" y="123" text-anchor="middle"
+        class="detail">读取 / 回填 / 失效</text>
+
+  <path d="M476 26 H631 V66" class="line"/>
+  <text x="553" y="19" text-anchor="middle"
+        class="small">缓存访问</text>
+
+  <!-- CDC path -->
+  <rect x="16" y="182" width="236" height="48"
+        rx="5" class="event"/>
+
+  <text x="134" y="201" text-anchor="middle"
+        class="heading">CDC 事件采集</text>
+  <text x="134" y="218" text-anchor="middle"
+        class="detail">Debezium / Canal</text>
+
+  <path d="M142 136 V182" class="line"/>
+  <text x="150" y="170" class="small">Binlog</text>
+
+  <!-- Outbox path -->
+  <rect x="274" y="182" width="236" height="48"
+        rx="5" class="event"/>
+
+  <text x="392" y="201" text-anchor="middle"
+        class="heading">Outbox Relay</text>
+  <text x="392" y="218" text-anchor="middle"
+        class="detail">轮询发布 / CDC 发布</text>
+
+  <path d="M384 136 V182" class="line"/>
+
+  <!-- Event transport and consumption -->
+  <rect x="16" y="258" width="494" height="46"
+        rx="5" class="event"/>
+
+  <text x="263" y="277" text-anchor="middle"
+        class="heading">事件传递与消费</text>
+  <text x="263" y="293" text-anchor="middle"
+        class="detail">Kafka / MQ / Canal 直连</text>
+
+  <path d="M134 230 V258" class="line"/>
+  <path d="M392 230 V258" class="line"/>
+  <path d="M263 304 V332" class="line"/>
+
+  <!-- Durable event handoff -->
+  <rect x="16" y="332" width="494" height="68"
+        rx="6" class="task"/>
+
+  <text x="263" y="351" text-anchor="middle"
+        class="heading">可靠任务接管</text>
+
+  <rect x="32" y="360" width="220" height="28"
+        rx="4" class="task"/>
+  <text x="142" y="378" text-anchor="middle"
+        class="detail">Inbox / 去重（按需）</text>
+
+  <rect x="274" y="360" width="220" height="28"
+        rx="4" class="task"/>
+  <text x="384" y="378" text-anchor="middle"
+        class="detail">可靠失效任务表</text>
+
+  <!-- Event acknowledgement -->
+  <path d="M510 350 H534 V281 H510" class="ack"/>
+
+  <text x="548" y="305" class="ack-label">
+    可靠接管后
+  </text>
+  <text x="548" y="319" class="ack-label">
+    确认事件
+  </text>
+
+  <!-- Task executor -->
+  <path d="M263 400 V428" class="line"/>
+
+  <rect x="16" y="428" width="494" height="48"
+        rx="5" class="task"/>
+
+  <text x="263" y="447" text-anchor="middle"
+        class="heading">失效任务执行器</text>
+  <text x="263" y="465" text-anchor="middle"
+        class="detail">
+    租约领取 · 缓存删除 · 失败重试 · 死信处理
+  </text>
+
+  <!-- Cache invalidation -->
+  <path d="M510 452 H631 V150" class="line"/>
+  <text x="641" y="220" class="detail">缓存失效</text>
+
+  <!-- Observability -->
+  <rect x="16" y="500" width="688" height="40"
+        rx="6" class="support"/>
+
+  <text x="360" y="517" text-anchor="middle"
+        class="heading">全链路可观测性与故障验收</text>
+
+  <text x="360" y="531" text-anchor="middle"
+        class="small">
+    采集延迟 · 消费位点 · 任务积压 · 失效结果 · 恢复完成条件
+  </text>
+</svg>

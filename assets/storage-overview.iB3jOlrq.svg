@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410">
+<g font-family="sans-serif" font-size="13" fill="#334155" text-anchor="middle">
+  <rect x="10" y="10" width="940" height="390" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="480" y="33" font-size="17" font-weight="bold">Broker 0 · log.dirs</text>
+  <rect x="25" y="48" width="910" height="300" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="480" y="71" font-size="15" font-weight="bold">orders-0 · Partition Log</text>
+  <rect x="40" y="85" width="280" height="245" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="180" y="106" font-weight="bold">Closed Segment</text>
+  <text x="180" y="125" font-size="12">Base Offset = 0</text>
+  <rect x="52" y="139" width="256" height="99" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="180" y="157" font-weight="bold">.log · Record Batches</text>
+  <rect x="62" y="168" width="116" height="58" rx="3" fill="#fff" stroke="#60a5fa"/>
+  <text x="120" y="183" font-size="11">Batch 1</text>
+  <rect x="68" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="84" y="209" font-size="10">R1</text><rect x="103" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="119" y="209" font-size="10">R2</text><rect x="138" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="154" y="209" font-size="10">R3</text><rect x="182" y="168" width="116" height="58" rx="3" fill="#fff" stroke="#60a5fa"/>
+  <text x="240" y="183" font-size="11">Batch 2</text>
+  <rect x="188" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="204" y="209" font-size="10">R1</text><rect x="223" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="239" y="209" font-size="10">R2</text><rect x="258" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="274" y="209" font-size="10">R3</text>
+  <rect x="52" y="249" width="256" height="29" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="180" y="268">.index · Offset Index</text>
+  <rect x="52" y="289" width="256" height="29" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="180" y="308">.timeindex · Time Index</text><rect x="340" y="85" width="280" height="245" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="480" y="106" font-weight="bold">Closed Segment</text>
+  <text x="480" y="125" font-size="12">Base Offset = 1000</text>
+  <rect x="352" y="139" width="256" height="99" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="480" y="157" font-weight="bold">.log · Record Batches</text>
+  <rect x="362" y="168" width="116" height="58" rx="3" fill="#fff" stroke="#60a5fa"/>
+  <text x="420" y="183" font-size="11">Batch 1</text>
+  <rect x="368" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="384" y="209" font-size="10">R1</text><rect x="403" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="419" y="209" font-size="10">R2</text><rect x="438" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="454" y="209" font-size="10">R3</text><rect x="482" y="168" width="116" height="58" rx="3" fill="#fff" stroke="#60a5fa"/>
+  <text x="540" y="183" font-size="11">Batch 2</text>
+  <rect x="488" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="504" y="209" font-size="10">R1</text><rect x="523" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="539" y="209" font-size="10">R2</text><rect x="558" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="574" y="209" font-size="10">R3</text>
+  <rect x="352" y="249" width="256" height="29" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="480" y="268">.index · Offset Index</text>
+  <rect x="352" y="289" width="256" height="29" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="480" y="308">.timeindex · Time Index</text><rect x="640" y="85" width="280" height="245" rx="5" fill="#fffbeb" stroke="#d97706"/>
+  <text x="780" y="106" font-weight="bold">Active Segment</text>
+  <text x="780" y="125" font-size="12">Base Offset = 2000</text>
+  <rect x="652" y="139" width="256" height="99" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="780" y="157" font-weight="bold">.log · Record Batches</text>
+  <rect x="662" y="168" width="116" height="58" rx="3" fill="#fff" stroke="#60a5fa"/>
+  <text x="720" y="183" font-size="11">Batch 1</text>
+  <rect x="668" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="684" y="209" font-size="10">R1</text><rect x="703" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="719" y="209" font-size="10">R2</text><rect x="738" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="754" y="209" font-size="10">R3</text><rect x="782" y="168" width="116" height="58" rx="3" fill="#fff" stroke="#60a5fa"/>
+  <text x="840" y="183" font-size="11">Batch 2</text>
+  <rect x="788" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="804" y="209" font-size="10">R1</text><rect x="823" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="839" y="209" font-size="10">R2</text><rect x="858" y="193" width="32" height="24" rx="2" fill="#eff6ff" stroke="#94a3b8"/>
+  <text x="874" y="209" font-size="10">R3</text>
+  <rect x="652" y="249" width="256" height="29" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="780" y="268">.index · Offset Index</text>
+  <rect x="652" y="289" width="256" height="29" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="780" y="308">.timeindex · Time Index</text>
+  <rect x="25" y="360" width="440" height="27" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="245" y="378">orders-1 · Partition Log</text>
+  <rect x="480" y="360" width="455" height="27" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="707" y="378">payments-0 · Partition Log</text>
+</g>
+</svg>

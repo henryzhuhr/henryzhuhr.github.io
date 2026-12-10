@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="520" viewBox="0 0 800 520">
+  <rect width="800" height="520" fill="#fff"/>
+
+  <defs>
+    <!-- 请求箭头 -->
+    <marker id="req" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#2563eb"/>
+    </marker>
+
+    <!-- 响应箭头 -->
+    <marker id="res" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#16a34a"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: Arial, "PingFang SC",
+                     "Microsoft YaHei", sans-serif;
+        text-anchor: middle;
+        fill: #334155;
+      }
+
+      .title {
+        font-size: 19px;
+        font-weight: bold;
+      }
+
+      .name {
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      .desc {
+        font-size: 12px;
+        fill: #475569;
+      }
+
+      .container {
+        fill: #f8fafc;
+        stroke: #94a3b8;
+        stroke-dasharray: 5 4;
+      }
+
+      .client {
+        fill: #eff6ff;
+        stroke: #60a5fa;
+      }
+
+      .server {
+        fill: #f0fdf4;
+        stroke: #4ade80;
+      }
+
+      .request {
+        fill: none;
+        stroke: #2563eb;
+        stroke-width: 1.8;
+        marker-end: url(#req);
+      }
+
+      .response {
+        fill: none;
+        stroke: #16a34a;
+        stroke-width: 1.8;
+        stroke-dasharray: 5 3;
+        marker-end: url(#res);
+      }
+
+      .idl-link {
+        fill: none;
+        stroke: #d97706;
+        stroke-dasharray: 4 3;
+      }
+    </style>
+
+    <!-- 通用模块 -->
+    <rect id="module" width="260" height="60" rx="5"/>
+  </defs>
+
+  <!-- ==================== 容器 ==================== -->
+
+  <rect x="10" y="10" width="300" height="450"
+        rx="8" class="container"/>
+
+  <rect x="490" y="10" width="300" height="450"
+        rx="8" class="container"/>
+
+  <text x="160" y="38" class="title">RPC Client</text>
+  <text x="640" y="38" class="title">RPC Server</text>
+
+  <!-- ==================== Client ==================== -->
+
+  <!-- Application -->
+  <use href="#module" x="30" y="55" class="client"/>
+  <text x="160" y="79" class="name">Application</text>
+  <text x="160" y="100" class="desc">发起远程方法调用</text>
+
+  <!-- Client Stub -->
+  <use href="#module" x="30" y="135" class="client"/>
+  <text x="160" y="159" class="name">Client Stub</text>
+  <text x="160" y="180" class="desc">代理对象、方法调用封装</text>
+
+  <!-- Codec -->
+  <use href="#module" x="30" y="215" class="client"/>
+  <text x="160" y="239" class="name">Codec</text>
+  <text x="160" y="260" class="desc">
+    请求序列化、响应反序列化
+  </text>
+
+  <!-- Protocol -->
+  <use href="#module" x="30" y="295" class="client"/>
+  <text x="160" y="319" class="name">Protocol</text>
+  <text x="160" y="340" class="desc">协议封装、消息解析</text>
+
+  <!-- Transport -->
+  <use href="#module" x="30" y="375" class="client"/>
+  <text x="160" y="399" class="name">Transport</text>
+  <text x="160" y="420" class="desc">连接管理、网络收发</text>
+
+  <!-- ==================== Server ==================== -->
+
+  <!-- Service Implementation -->
+  <use href="#module" x="510" y="55" class="server"/>
+  <text x="640" y="79" class="name">Service Implementation</text>
+  <text x="640" y="100" class="desc">执行业务方法</text>
+
+  <!-- Server Stub -->
+  <use href="#module" x="510" y="135" class="server"/>
+  <text x="640" y="159" class="name">Server Stub / Dispatcher</text>
+  <text x="640" y="180" class="desc">服务查找、方法分发</text>
+
+  <!-- Codec -->
+  <use href="#module" x="510" y="215" class="server"/>
+  <text x="640" y="239" class="name">Codec</text>
+  <text x="640" y="260" class="desc">
+    请求反序列化、响应序列化
+  </text>
+
+  <!-- Protocol -->
+  <use href="#module" x="510" y="295" class="server"/>
+  <text x="640" y="319" class="name">Protocol</text>
+  <text x="640" y="340" class="desc">协议解析、消息封装</text>
+
+  <!-- Transport -->
+  <use href="#module" x="510" y="375" class="server"/>
+  <text x="640" y="399" class="name">Transport</text>
+  <text x="640" y="420" class="desc">连接管理、网络收发</text>
+
+  <!-- ==================== IDL ==================== -->
+
+  <rect x="330" y="135" width="140" height="85"
+        rx="6" fill="#fffbeb" stroke="#d97706"/>
+
+  <text x="400" y="158" class="name">IDL</text>
+  <text x="400" y="180" class="desc">接口与消息定义</text>
+  <text x="400" y="201" class="desc">Code Generation</text>
+
+  <!-- IDL 与 Stub 的关联 -->
+  <path d="M330 165 H290" class="idl-link"/>
+  <path d="M470 165 H510" class="idl-link"/>
+
+  <!-- ==================== Client 请求 ==================== -->
+
+  <path d="M135 115 V135" class="request"/>
+  <path d="M135 195 V215" class="request"/>
+  <path d="M135 275 V295" class="request"/>
+  <path d="M135 355 V375" class="request"/>
+
+  <!-- ==================== Client 响应 ==================== -->
+
+  <path d="M185 135 V115" class="response"/>
+  <path d="M185 215 V195" class="response"/>
+  <path d="M185 295 V275" class="response"/>
+  <path d="M185 375 V355" class="response"/>
+
+  <!-- ==================== Server 请求 ==================== -->
+
+  <path d="M615 375 V355" class="request"/>
+  <path d="M615 295 V275" class="request"/>
+  <path d="M615 215 V195" class="request"/>
+  <path d="M615 135 V115" class="request"/>
+
+  <!-- ==================== Server 响应 ==================== -->
+
+  <path d="M665 115 V135" class="response"/>
+  <path d="M665 195 V215" class="response"/>
+  <path d="M665 275 V295" class="response"/>
+  <path d="M665 355 V375" class="response"/>
+
+  <!-- ==================== Network ==================== -->
+
+  <rect x="345" y="375" width="110" height="60"
+        rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+
+  <text x="400" y="399" font-size="14"
+        font-weight="bold">Network</text>
+
+  <text x="400" y="420" class="desc">TCP / HTTP/2</text>
+
+  <!-- 网络请求 -->
+  <path d="M290 387 H345" class="request"/>
+  <path d="M455 387 H510" class="request"/>
+
+  <!-- 网络响应 -->
+  <path d="M510 425 H455" class="response"/>
+  <path d="M345 425 H290" class="response"/>
+
+  <!-- ==================== 图例 ==================== -->
+
+  <path d="M230 490 H280" class="request"/>
+  <text x="290" y="495" font-size="13"
+        style="text-anchor:start">Request</text>
+
+  <path d="M420 490 H470" class="response"/>
+  <text x="480" y="495" font-size="13"
+        style="text-anchor:start">Response</text>
+
+</svg>

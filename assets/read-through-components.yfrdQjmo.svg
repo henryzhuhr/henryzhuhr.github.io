@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1140" height="585"
+     viewBox="0 0 760 390"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Read Through 缓存访问层内部架构</title>
+  <desc id="desc">
+    缓存访问层由统一读取接口、缓存策略、并发加载控制和数据加载回填组成，
+    并由回源限流、失败处理、空值缓存和可观测性等横切能力支撑。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#64748b"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+        text-anchor: middle;
+      }
+
+      .heading { font-size: 14px; font-weight: 600; }
+      .label { font-size: 12px; font-weight: 600; }
+      .small { font-size: 11px; }
+      .muted { font-size: 10.5px; fill: #64748b; }
+
+      .purple { fill: #7c3aed; }
+      .orange { fill: #b45309; }
+      .red { fill: #dc2626; }
+      .green { fill: #0d9488; }
+
+      .component {
+        fill: #8b5cf6;
+        fill-opacity: .035;
+        stroke: #8b5cf6;
+        stroke-opacity: .3;
+      }
+
+      .control {
+        fill: #d97706;
+        fill-opacity: .035;
+        stroke: #d97706;
+        stroke-opacity: .25;
+      }
+
+      .line {
+        fill: none;
+        stroke: #64748b;
+        stroke-width: 1.3;
+        marker-end: url(#arrow);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+        .muted { fill: #94a3b8; }
+        .purple { fill: #a78bfa; }
+        .orange { fill: #fbbf24; }
+        .red { fill: #f87171; }
+        .green { fill: #5eead4; }
+      }
+    </style>
+
+    <rect id="component" width="474" height="40"
+          rx="4" class="component"/>
+
+    <rect id="control" width="198" height="23"
+          rx="3" class="control"/>
+  </defs>
+
+  <!-- Application -->
+  <rect x="190" y="8" width="380" height="36"
+        rx="5" fill="#3b82f6" fill-opacity=".04"
+        stroke="#60a5fa"/>
+
+  <text x="380" y="31" class="heading">
+    Application / Repository
+  </text>
+
+  <path d="M380 44 V65" class="line"/>
+
+  <!-- Cache Layer -->
+  <rect x="8" y="65" width="744" height="251"
+        rx="7" fill="#8b5cf6" fill-opacity=".02"
+        stroke="#8b5cf6" stroke-opacity=".5"/>
+
+  <text x="24" y="86" class="heading purple"
+        style="text-anchor:start">
+    Read Through Cache Layer
+  </text>
+
+  <!-- Main components -->
+  <use href="#component" x="24" y="99"/>
+  <use href="#component" x="24" y="146"/>
+  <use href="#component" x="24" y="193"/>
+  <use href="#component" x="24" y="240"/>
+
+  <g class="label">
+    <text x="261" y="115">统一读取接口</text>
+    <text x="261" y="162">缓存策略与 Key 管理</text>
+    <text x="261" y="209">缓存查询与并发加载控制</text>
+    <text x="261" y="256">数据加载与回填</text>
+  </g>
+
+  <g class="muted">
+    <text x="261" y="130">Cache.get(key)</text>
+    <text x="261" y="177">
+      Key Resolver · TTL Policy · Codec
+    </text>
+    <text x="261" y="224">
+      Cache Lookup · Singleflight · Timeout
+    </text>
+    <text x="261" y="271">
+      Cache Loader · Cache Population
+    </text>
+  </g>
+
+  <path d="M261 139 V146" class="line"/>
+  <path d="M261 186 V193" class="line"/>
+  <path d="M261 233 V240" class="line"/>
+
+  <!-- Cross-cutting concerns -->
+  <rect x="514" y="99" width="222" height="181"
+        rx="5" fill="#d97706" fill-opacity=".025"
+        stroke="#d97706" stroke-opacity=".4"/>
+
+  <text x="625" y="122" class="heading orange">
+    横切治理能力
+  </text>
+
+  <use href="#control" x="526" y="134"/>
+  <use href="#control" x="526" y="161"/>
+  <use href="#control" x="526" y="188"/>
+  <use href="#control" x="526" y="215"/>
+  <use href="#control" x="526" y="242"/>
+
+  <g class="small">
+    <text x="625" y="149">回源限流</text>
+    <text x="625" y="176">失败处理与降级</text>
+    <text x="625" y="203">空值缓存</text>
+    <text x="625" y="230">版本校验</text>
+    <text x="625" y="257">指标与链路追踪</text>
+  </g>
+
+  <text x="380" y="302" class="muted">
+    统一管理缓存读取策略与故障边界
+  </text>
+
+  <!-- Storage access -->
+  <path d="M220 316 V343" class="line"/>
+  <path d="M540 316 V343" class="line"/>
+
+  <rect x="80" y="343" width="280" height="38"
+        rx="5" fill="#ef4444" fill-opacity=".04"
+        stroke="#ef4444" stroke-opacity=".5"/>
+
+  <text x="220" y="367" class="heading red">
+    Redis Cache
+  </text>
+
+  <rect x="400" y="343" width="280" height="38"
+        rx="5" fill="#0d9488" fill-opacity=".04"
+        stroke="#0d9488" stroke-opacity=".5"/>
+
+  <text x="540" y="367" class="heading green">
+    Database / Data Source
+  </text>
+</svg>

@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="610"
+     viewBox="0 0 1000 610"
+     role="img"
+     aria-labelledby="title">
+
+  <title id="title">Redis 数据类型与内部实现</title>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      text {
+        font-family: "PingFang SC", "Microsoft YaHei",
+                     "Noto Sans CJK SC", sans-serif;
+        font-size: 14px;
+        fill: #334155;
+      }
+      .title { font-size: 23px; font-weight: 600; }
+      .heading { font-size: 17px; font-weight: 600; }
+      .type { fill: #eff6ff; stroke: #93b4d8; }
+      .encoding { fill: #fff7ed; stroke: #d6b18a; }
+      .structure { fill: #ecfdf5; stroke: #86bca7; }
+      .link {
+        stroke: #94a3b8;
+        stroke-width: 1.4;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+      .note { font-size: 12px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="610" fill="#ffffff"/>
+
+  <text x="500" y="36" text-anchor="middle"
+        class="title">Redis 7.2 数据类型与内部实现</text>
+
+  <g text-anchor="middle" class="heading">
+    <text x="130" y="84">逻辑数据类型</text>
+    <text x="500" y="84">对象编码</text>
+    <text x="870" y="84">主要内部结构</text>
+  </g>
+
+  <!-- String -->
+  <g>
+    <rect x="30" y="110" width="200" height="54"
+          rx="6" class="type"/>
+    <rect x="350" y="110" width="300" height="54"
+          rx="6" class="encoding"/>
+    <rect x="750" y="110" width="220" height="54"
+          rx="6" class="structure"/>
+    <g text-anchor="middle">
+      <text x="130" y="142">String</text>
+      <text x="500" y="142">int / embstr / raw</text>
+      <text x="860" y="142">整数 / SDS</text>
+    </g>
+    <path d="M230 137 H350" class="link"/>
+    <path d="M650 137 H750" class="link"/>
+  </g>
+
+  <!-- List -->
+  <g>
+    <rect x="30" y="180" width="200" height="54"
+          rx="6" class="type"/>
+    <rect x="350" y="180" width="300" height="54"
+          rx="6" class="encoding"/>
+    <rect x="750" y="180" width="220" height="54"
+          rx="6" class="structure"/>
+    <g text-anchor="middle">
+      <text x="130" y="212">List</text>
+      <text x="500" y="212">quicklist</text>
+      <text x="860" y="212">quicklist / listpack</text>
+    </g>
+    <path d="M230 207 H350" class="link"/>
+    <path d="M650 207 H750" class="link"/>
+  </g>
+
+  <!-- Hash -->
+  <g>
+    <rect x="30" y="250" width="200" height="54"
+          rx="6" class="type"/>
+    <rect x="350" y="250" width="300" height="54"
+          rx="6" class="encoding"/>
+    <rect x="750" y="250" width="220" height="54"
+          rx="6" class="structure"/>
+    <g text-anchor="middle">
+      <text x="130" y="282">Hash</text>
+      <text x="500" y="282">listpack / hashtable</text>
+      <text x="860" y="282">listpack / dict</text>
+    </g>
+    <path d="M230 277 H350" class="link"/>
+    <path d="M650 277 H750" class="link"/>
+  </g>
+
+  <!-- Set -->
+  <g>
+    <rect x="30" y="320" width="200" height="54"
+          rx="6" class="type"/>
+    <rect x="350" y="320" width="300" height="54"
+          rx="6" class="encoding"/>
+    <rect x="750" y="320" width="220" height="54"
+          rx="6" class="structure"/>
+    <g text-anchor="middle">
+      <text x="130" y="352">Set</text>
+      <text x="500" y="352">
+        intset / listpack / hashtable
+      </text>
+      <text x="860" y="352">intset / listpack / dict</text>
+    </g>
+    <path d="M230 347 H350" class="link"/>
+    <path d="M650 347 H750" class="link"/>
+  </g>
+
+  <!-- ZSet -->
+  <g>
+    <rect x="30" y="390" width="200" height="54"
+          rx="6" class="type"/>
+    <rect x="350" y="390" width="300" height="54"
+          rx="6" class="encoding"/>
+    <rect x="750" y="390" width="220" height="54"
+          rx="6" class="structure"/>
+    <g text-anchor="middle">
+      <text x="130" y="422">ZSet</text>
+      <text x="500" y="422">listpack / skiplist</text>
+      <text x="860" y="412">listpack</text>
+      <text x="860" y="430">skiplist + dict</text>
+    </g>
+    <path d="M230 417 H350" class="link"/>
+    <path d="M650 417 H750" class="link"/>
+  </g>
+
+  <!-- Stream -->
+  <g>
+    <rect x="30" y="460" width="200" height="54"
+          rx="6" class="type"/>
+    <rect x="350" y="460" width="300" height="54"
+          rx="6" class="encoding"/>
+    <rect x="750" y="460" width="220" height="54"
+          rx="6" class="structure"/>
+    <g text-anchor="middle">
+      <text x="130" y="492">Stream</text>
+      <text x="500" y="492">stream</text>
+      <text x="860" y="492">rax + listpack</text>
+    </g>
+    <path d="M230 487 H350" class="link"/>
+    <path d="M650 487 H750" class="link"/>
+  </g>
+
+  <text x="500" y="553" text-anchor="middle" class="note">
+    Bitmap、Bitfield、HyperLogLog 基于 String；
+    GEO 基于 ZSet
+  </text>
+  <text x="500" y="577" text-anchor="middle" class="note">
+    展示主要内部表示，省略辅助结构与具体编码转换条件
+  </text>
+</svg>

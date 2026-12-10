@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1060" height="420" viewBox="0 0 1060 420">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#64748b"/>
+    </marker>
+    <g id="node">
+      <rect width="170" height="38" rx="4"
+            fill="#ffffff" stroke="#94a3b8"/>
+    </g>
+  </defs>
+
+  <g font-family="sans-serif" font-size="12"
+     text-anchor="middle" fill="#334155">
+
+    <!-- Producer -->
+    <rect x="10" y="10" width="200" height="400"
+          rx="6" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="110" y="35" font-size="15"
+          font-weight="bold">Producer</text>
+
+    <use href="#node" x="25" y="55"/>
+    <text x="110" y="79">Serializer</text>
+    <use href="#node" x="25" y="110"/>
+    <text x="110" y="134">Partitioner</text>
+    <use href="#node" x="25" y="165"/>
+    <text x="110" y="189">RecordAccumulator</text>
+    <use href="#node" x="25" y="220"/>
+    <text x="110" y="244">Sender</text>
+    <use href="#node" x="25" y="275"/>
+    <text x="110" y="299">NetworkClient</text>
+
+    <!-- Broker Network -->
+    <rect x="250" y="10" width="200" height="400"
+          rx="6" fill="#ede9fe" stroke="#9333ea"/>
+    <text x="350" y="35" font-size="15"
+          font-weight="bold">Broker Network</text>
+
+    <use href="#node" x="265" y="55"/>
+    <text x="350" y="79">SocketChannel</text>
+    <use href="#node" x="265" y="110"/>
+    <text x="350" y="134">Processor</text>
+    <use href="#node" x="265" y="165"/>
+    <text x="350" y="189">Request Queue</text>
+    <use href="#node" x="265" y="220"/>
+    <text x="350" y="244">Request Handler</text>
+    <use href="#node" x="265" y="275"/>
+    <text x="350" y="299">KafkaApis</text>
+
+    <!-- Storage -->
+    <rect x="490" y="10" width="290" height="400"
+          rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="635" y="35" font-size="15"
+          font-weight="bold">Broker Storage</text>
+
+    <use href="#node" x="550" y="55"/>
+    <text x="635" y="79">ReplicaManager</text>
+    <use href="#node" x="550" y="110"/>
+    <text x="635" y="134">Partition / UnifiedLog</text>
+    <use href="#node" x="550" y="165"/>
+    <text x="635" y="189">LogSegment</text>
+
+    <rect x="505" y="220" width="120" height="38" rx="4"
+          fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="645" y="220" width="120" height="38" rx="4"
+          fill="#ede9fe" stroke="#9333ea"/>
+    <text x="565" y="244">FileRecords</text>
+    <text x="705" y="244">Index</text>
+
+    <use href="#node" x="550" y="275"/>
+    <text x="635" y="299">Page Cache</text>
+    <use href="#node" x="550" y="350"/>
+    <text x="635" y="374">Disk</text>
+
+    <!-- Consumer -->
+    <rect x="820" y="10" width="230" height="400"
+          rx="6" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="935" y="35" font-size="15"
+          font-weight="bold">Consumer</text>
+
+    <use href="#node" x="850" y="55"/>
+    <text x="935" y="79">NetworkClient</text>
+    <use href="#node" x="850" y="110"/>
+    <text x="935" y="134">FetchBuffer</text>
+    <use href="#node" x="850" y="165"/>
+    <text x="935" y="189">Record Parsing</text>
+    <use href="#node" x="850" y="220"/>
+    <text x="935" y="244">Deserializer</text>
+    <use href="#node" x="850" y="275"/>
+    <text x="935" y="299">Application</text>
+    <use href="#node" x="850" y="350"/>
+    <text x="935" y="374">Offset Commit</text>
+
+    <!-- Internal flow -->
+    <g stroke="#64748b" fill="none"
+       marker-end="url(#arrow)">
+      <path d="M110 93V108"/>
+      <path d="M110 148V163"/>
+      <path d="M110 203V218"/>
+      <path d="M110 258V273"/>
+
+      <path d="M350 93V108"/>
+      <path d="M350 148V163"/>
+      <path d="M350 203V218"/>
+      <path d="M350 258V273"/>
+
+      <path d="M635 93V108"/>
+      <path d="M635 148V163"/>
+      <path d="M635 203V211H565V218"/>
+      <path d="M635 211H705V218"/>
+      <path d="M565 258V266H635V273"/>
+      <path d="M635 313V348"/>
+
+      <path d="M935 93V108"/>
+      <path d="M935 148V163"/>
+      <path d="M935 203V218"/>
+      <path d="M935 258V273"/>
+      <path d="M935 313V348"/>
+
+      <path d="M195 294H230V74H263"/>
+      <path d="M435 294H470V74H548"/>
+    </g>
+
+    <!-- Fetch data path -->
+    <path d="M720 294H800V74H848"
+          fill="none" stroke="#16a34a" stroke-width="2"
+          stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+
+    <text x="230" y="185" font-size="11"
+          transform="rotate(-90,230,185)">Produce Request</text>
+    <text x="800" y="185" font-size="11" fill="#16a34a"
+          transform="rotate(-90,800,185)">Fetch Response</text>
+  </g>
+</svg>

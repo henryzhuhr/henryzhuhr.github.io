@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080" height="564"
+     viewBox="0 0 720 376"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Redis 缓存设计全景图</title>
+  <desc id="desc">
+    从读取、更新、恢复三个路径组织缓存设计知识，
+    以缓存模式为设计基础，以一致性保障与故障验收为支撑。
+  </desc>
+
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+      }
+
+      .title { font-size: 17px; font-weight: 600; }
+      .heading { font-size: 16px; font-weight: 600; }
+      .label { font-size: 12px; }
+      .subtitle { font-size: 11px; fill: #64748b; }
+      .support-title { font-size: 13px; font-weight: 600; }
+      .support-text { font-size: 10.5px; fill: #64748b; }
+
+      .read { fill: #2563eb; }
+      .write { fill: #0d9488; }
+      .recovery { fill: #b45309; }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+        .subtitle, .support-text { fill: #94a3b8; }
+        .read { fill: #60a5fa; }
+        .write { fill: #5eead4; }
+        .recovery { fill: #fbbf24; }
+      }
+    </style>
+  </defs>
+
+  <!-- Root -->
+  <rect x="220" y="10" width="280" height="54"
+        rx="8" fill="#64748b" fill-opacity=".07"
+        stroke="#94a3b8"/>
+
+  <text x="360" y="32" text-anchor="middle"
+        class="title">Redis 缓存设计</text>
+
+  <text x="360" y="51" text-anchor="middle"
+        class="subtitle">Cache Architecture &amp; Engineering</text>
+
+  <!-- Knowledge branches -->
+  <path d="M360 64 V82 H120 V100
+           M360 82 H600 V100
+           M360 82 V100"
+        fill="none" stroke="#94a3b8"
+        stroke-width="1.3"/>
+
+  <!-- Read path -->
+  <g transform="translate(8 100)">
+    <rect width="224" height="152" rx="8"
+          fill="#3b82f6" fill-opacity=".05"
+          stroke="#3b82f6" stroke-opacity=".5"/>
+
+    <text x="112" y="24" text-anchor="middle"
+          class="heading read">读取路径</text>
+    <text x="112" y="41" text-anchor="middle"
+          class="subtitle read">Read Path</text>
+
+    <g fill="#3b82f6" fill-opacity=".05"
+       stroke="#3b82f6" stroke-opacity=".2">
+      <rect x="12" y="52" width="200" height="25" rx="4"/>
+      <rect x="12" y="82" width="200" height="25" rx="4"/>
+      <rect x="12" y="112" width="200" height="25" rx="4"/>
+    </g>
+
+    <g text-anchor="middle" class="label">
+      <text x="112" y="69">缓存穿透与空值缓存</text>
+      <text x="112" y="99">热点失效与并发重建</text>
+      <text x="112" y="129">多级缓存与回源控制</text>
+    </g>
+  </g>
+
+  <!-- Write path -->
+  <g transform="translate(248 100)">
+    <rect width="224" height="152" rx="8"
+          fill="#0d9488" fill-opacity=".05"
+          stroke="#0d9488" stroke-opacity=".5"/>
+
+    <text x="112" y="24" text-anchor="middle"
+          class="heading write">更新路径</text>
+    <text x="112" y="41" text-anchor="middle"
+          class="subtitle write">Write Path</text>
+
+    <g fill="#0d9488" fill-opacity=".05"
+       stroke="#0d9488" stroke-opacity=".2">
+      <rect x="12" y="52" width="200" height="25" rx="4"/>
+      <rect x="12" y="82" width="200" height="25" rx="4"/>
+      <rect x="12" y="112" width="200" height="25" rx="4"/>
+    </g>
+
+    <g text-anchor="middle" class="label">
+      <text x="112" y="69">更新顺序与并发回填</text>
+      <text x="112" y="99">版本水位与条件更新</text>
+      <text x="112" y="129">可靠失效与事件同步</text>
+    </g>
+  </g>
+
+  <!-- Recovery path -->
+  <g transform="translate(488 100)">
+    <rect width="224" height="152" rx="8"
+          fill="#d97706" fill-opacity=".05"
+          stroke="#d97706" stroke-opacity=".5"/>
+
+    <text x="112" y="24" text-anchor="middle"
+          class="heading recovery">恢复路径</text>
+    <text x="112" y="41" text-anchor="middle"
+          class="subtitle recovery">Recovery Path</text>
+
+    <g fill="#d97706" fill-opacity=".05"
+       stroke="#d97706" stroke-opacity=".2">
+      <rect x="12" y="52" width="200" height="25" rx="4"/>
+      <rect x="12" y="82" width="200" height="25" rx="4"/>
+      <rect x="12" y="112" width="200" height="25" rx="4"/>
+    </g>
+
+    <g text-anchor="middle" class="label">
+      <text x="112" y="69">缓存预热与恢复</text>
+      <text x="112" y="99">并发限制与流量控制</text>
+      <text x="112" y="129">积压追赶与故障补偿</text>
+    </g>
+  </g>
+
+  <!-- Architecture foundation -->
+  <rect x="8" y="270" width="704" height="42"
+        rx="6" fill="#64748b" fill-opacity=".05"
+        stroke="#94a3b8" stroke-opacity=".5"/>
+
+  <text x="360" y="287" text-anchor="middle"
+        class="support-title">缓存模式与架构</text>
+
+  <text x="360" y="302" text-anchor="middle"
+        class="support-text">
+    Cache Aside · Read Through · Write Through · Write Behind · 多级缓存
+  </text>
+
+  <!-- Cross-cutting assurance -->
+  <rect x="8" y="324" width="704" height="42"
+        rx="6" fill="#8b5cf6" fill-opacity=".05"
+        stroke="#8b5cf6" stroke-opacity=".5"/>
+
+  <text x="360" y="341" text-anchor="middle"
+        class="support-title">一致性保障与故障验收</text>
+
+  <text x="360" y="356" text-anchor="middle"
+        class="support-text">
+    一致性目标 · 可观测性 · 故障注入 · 恢复验证
+  </text>
+</svg>

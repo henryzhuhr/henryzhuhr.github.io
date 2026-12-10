@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1040" height="820" viewBox="0 0 1040 820">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#64748b"/>
+    </marker>
+    <marker id="green" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#16a34a"/>
+    </marker>
+    <marker id="red" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <g font-family="sans-serif" font-size="13"
+     text-anchor="middle" fill="#334155">
+
+    <rect x="10" y="10" width="1020" height="800"
+          rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <text x="520" y="35" font-size="17" font-weight="bold">
+      At Least Once + 消费端幂等
+    </text>
+
+    <!-- 四列组件 -->
+    <g fill="#dbeafe" stroke="#2563eb">
+      <rect x="30" y="55" width="180" height="45" rx="5"/>
+      <rect x="280" y="55" width="180" height="45" rx="5"/>
+      <rect x="530" y="55" width="180" height="45" rx="5"/>
+    </g>
+
+    <rect x="780" y="55" width="230" height="45" rx="5"
+          fill="#dcfce7" stroke="#16a34a"/>
+
+    <g font-weight="bold">
+      <text x="120" y="82">Kafka Broker</text>
+      <text x="370" y="82">Consumer A</text>
+      <text x="620" y="82">Consumer B</text>
+      <text x="895" y="82">MySQL</text>
+    </g>
+
+    <!-- 生命线 -->
+    <g stroke="#94a3b8" stroke-dasharray="5 4">
+      <path d="M120 100V750"/>
+      <path d="M370 100V365"/>
+      <path d="M620 100V750"/>
+      <path d="M895 100V750"/>
+    </g>
+
+    <!-- 初始状态 -->
+    <text x="120" y="120" font-size="11">
+      Committed Offset = 100
+    </text>
+    <text x="895" y="120" fill="#16a34a">
+      初始库存 = 10
+    </text>
+
+    <!-- 第一次消费 -->
+    <g stroke="#64748b" fill="none"
+       marker-end="url(#arrow)">
+      <path d="M370 150H122"/>
+      <path d="M120 185H368"/>
+      <path d="M370 225H893"/>
+    </g>
+
+    <text x="245" y="140">1. Fetch Offset 100</text>
+    <text x="245" y="175">2. 返回事件 evt-10001</text>
+    <text x="632" y="215">3. 开启 MySQL 事务</text>
+
+    <!-- 第一次 MySQL 事务 -->
+    <rect x="775" y="240" width="240" height="110"
+          rx="5" fill="#dcfce7" stroke="#16a34a"/>
+
+    <text x="895" y="260" font-weight="bold">
+      MySQL Transaction
+    </text>
+    <text x="895" y="282">INSERT event_id：成功</text>
+    <text x="895" y="304">UPDATE 库存：10 → 9</text>
+    <text x="895" y="330" fill="#166534"
+          font-weight="bold">COMMIT</text>
+
+    <path d="M895 360H372" stroke="#16a34a"
+          marker-end="url(#green)"/>
+    <text x="632" y="350" fill="#16a34a">
+      4. 本地事务提交成功
+    </text>
+
+    <!-- Consumer A 崩溃 -->
+    <rect x="280" y="380" width="180" height="55"
+          rx="5" fill="#fee2e2" stroke="#dc2626"/>
+
+    <text x="370" y="402" fill="#dc2626"
+          font-weight="bold">5. Consumer A 崩溃</text>
+    <text x="370" y="420" fill="#dc2626" font-size="11">
+      Offset 101 尚未提交
+    </text>
+
+    <text x="120" y="410" fill="#dc2626" font-size="11">
+      Committed Offset = 100
+    </text>
+
+    <!-- Rebalance -->
+    <rect x="30" y="455" width="980" height="40"
+          rx="5" fill="#fff7ed" stroke="#d97706"/>
+
+    <text x="520" y="480" fill="#b45309"
+          font-weight="bold">
+      6. Rebalance：Partition 转移至 Consumer B
+    </text>
+
+    <!-- 第二次消费 -->
+    <path d="M620 525H122" stroke="#64748b"
+          marker-end="url(#arrow)"/>
+    <text x="370" y="515">
+      7. Fetch Offset 100
+    </text>
+
+    <path d="M120 560H618" stroke="#dc2626"
+          marker-end="url(#red)"/>
+    <text x="370" y="550" fill="#dc2626">
+      8. 再次返回事件 evt-10001
+    </text>
+
+    <path d="M620 595H893" stroke="#64748b"
+          marker-end="url(#arrow)"/>
+    <text x="757" y="585">
+      9. 尝试插入去重记录
+    </text>
+
+    <!-- 唯一键冲突 -->
+    <rect x="775" y="610" width="240" height="90"
+          rx="5" fill="#fff7ed" stroke="#d97706"/>
+
+    <text x="895" y="632" fill="#b45309"
+          font-weight="bold">Duplicate Key</text>
+    <text x="895" y="654">event_id 已存在</text>
+    <text x="895" y="676" fill="#16a34a">
+      不扣减库存，库存仍为 9
+    </text>
+    <text x="895" y="692" font-size="10">ROLLBACK</text>
+
+    <path d="M895 715H622" stroke="#16a34a"
+          marker-end="url(#green)"/>
+    <text x="757" y="705" fill="#16a34a">
+      10. 跳过重复消息
+    </text>
+
+    <!-- 提交 Offset -->
+    <path d="M620 745H122" stroke="#16a34a"
+          marker-end="url(#green)"/>
+    <text x="370" y="735" fill="#16a34a">
+      11. Commit Offset 101
+    </text>
+
+    <!-- 最终结果 -->
+    <rect x="30" y="770" width="980" height="28"
+          rx="5" fill="#dcfce7" stroke="#16a34a"/>
+
+    <text x="520" y="789" fill="#166534"
+          font-weight="bold">
+      消息投递两次，业务执行一次，最终库存 = 9
+    </text>
+
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="760" height="510" viewBox="0 0 760 510">
+
+  <rect width="760" height="510" rx="8" fill="#ffffff"/>
+
+  <defs>
+    <marker id="net" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#059669"/>
+    </marker>
+
+    <marker id="ctl" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <g font-family="Arial, Microsoft YaHei, sans-serif"
+     text-anchor="middle" fill="#1e293b">
+
+    <!-- Kubernetes Cluster -->
+    <rect x="15" y="80" width="730" height="415"
+          rx="8" fill="#f8fafc" stroke="#94a3b8"
+          stroke-dasharray="6 4"/>
+    <text x="100" y="100" font-size="12">
+      Kubernetes Cluster
+    </text>
+
+    <!-- Client -->
+    <rect x="255" y="10" width="250" height="45"
+          rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="380" y="29" font-size="15" font-weight="bold">
+      Client
+    </text>
+    <text x="380" y="46" font-size="12">example.com</text>
+
+    <!-- Ingress Controller -->
+    <rect x="245" y="110" width="270" height="65"
+          rx="6" fill="#ffedd5" stroke="#ea580c"/>
+    <text x="380" y="135" font-size="17" font-weight="bold">
+      Ingress Controller
+    </text>
+    <text x="380" y="157" font-size="12">
+      HTTP / HTTPS 路由转发
+    </text>
+
+    <!-- Ingress -->
+    <rect x="540" y="110" width="185" height="65"
+          rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="632" y="135" font-size="16" font-weight="bold">
+      Ingress
+    </text>
+    <text x="632" y="157" font-size="12">域名 / 路径规则</text>
+
+    <path d="M540 142H515"
+          stroke="#d97706" stroke-width="1.5"
+          stroke-dasharray="4 3"/>
+
+    <!-- Services -->
+    <g fill="#dcfce7" stroke="#059669">
+      <rect x="40" y="245" width="260" height="55" rx="6"/>
+      <rect x="460" y="245" width="260" height="55" rx="6"/>
+    </g>
+
+    <g font-size="16" font-weight="bold">
+      <text x="170" y="267">web-service</text>
+      <text x="590" y="267">api-service</text>
+    </g>
+
+    <g font-size="12">
+      <text x="170" y="287">Selector: app=web</text>
+      <text x="590" y="287">Selector: app=api</text>
+    </g>
+
+    <!-- 网络访问关系 -->
+    <g fill="none" stroke="#059669" stroke-width="1.8"
+       marker-end="url(#net)">
+      <path d="M380 55V110"/>
+      <path d="M380 175V210H170V245"/>
+      <path d="M380 210H590V245"/>
+      <path d="M170 300V325H105V350"/>
+      <path d="M170 325H235V350"/>
+      <path d="M590 300V325H525V350"/>
+      <path d="M590 325H655V350"/>
+    </g>
+
+    <text x="210" y="201" font-size="13" fill="#059669">
+      /web
+    </text>
+    <text x="550" y="201" font-size="13" fill="#059669">
+      /api
+    </text>
+
+    <!-- Pods -->
+    <g fill="#ffffff" stroke="#64748b">
+      <rect x="45" y="350" width="120" height="50" rx="5"/>
+      <rect x="175" y="350" width="120" height="50" rx="5"/>
+      <rect x="465" y="350" width="120" height="50" rx="5"/>
+      <rect x="595" y="350" width="120" height="50" rx="5"/>
+    </g>
+
+    <g font-size="14">
+      <text x="105" y="371">Web Pod 1</text>
+      <text x="235" y="371">Web Pod 2</text>
+      <text x="525" y="371">API Pod 1</text>
+      <text x="655" y="371">API Pod 2</text>
+    </g>
+
+    <g font-size="11">
+      <text x="105" y="389">app=web</text>
+      <text x="235" y="389">app=web</text>
+      <text x="525" y="389">app=api</text>
+      <text x="655" y="389">app=api</text>
+    </g>
+
+    <!-- Deployments -->
+    <g fill="#dbeafe" stroke="#2563eb">
+      <rect x="40" y="440" width="260" height="40" rx="6"/>
+      <rect x="460" y="440" width="260" height="40" rx="6"/>
+    </g>
+
+    <g font-size="15" font-weight="bold">
+      <text x="170" y="465">web-deployment</text>
+      <text x="590" y="465">api-deployment</text>
+    </g>
+
+    <!-- 工作负载管理关系 -->
+    <g fill="none" stroke="#2563eb" stroke-width="1.5"
+       stroke-dasharray="5 3" marker-end="url(#ctl)">
+      <path d="M170 440V420H105V400"/>
+      <path d="M170 420H235V400"/>
+      <path d="M590 440V420H525V400"/>
+      <path d="M590 420H655V400"/>
+    </g>
+
+    <text x="380" y="375" font-size="12" fill="#64748b">
+      业务容器
+    </text>
+    <text x="380" y="463" font-size="12" fill="#2563eb">
+      副本管理
+    </text>
+
+  </g>
+</svg>

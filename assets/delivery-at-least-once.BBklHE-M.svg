@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="960" height="570" viewBox="0 0 960 570">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#64748b"/>
+    </marker>
+    <marker id="green" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#16a34a"/>
+    </marker>
+    <marker id="orange" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <g font-family="sans-serif" font-size="13"
+     text-anchor="middle" fill="#334155">
+
+    <rect x="10" y="10" width="940" height="550"
+          rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <text x="480" y="35" font-size="17" font-weight="bold">
+      At Least Once：业务成功后、Offset 提交前发生故障
+    </text>
+
+    <!-- 参与组件 -->
+    <g fill="#dbeafe" stroke="#2563eb">
+      <rect x="35" y="55" width="170" height="45" rx="5"/>
+      <rect x="275" y="55" width="170" height="45" rx="5"/>
+      <rect x="515" y="55" width="170" height="45" rx="5"/>
+      <rect x="755" y="55" width="170" height="45" rx="5"/>
+    </g>
+
+    <g font-weight="bold">
+      <text x="120" y="82">Kafka Broker</text>
+      <text x="360" y="82">Consumer A</text>
+      <text x="600" y="82">Consumer B</text>
+      <text x="840" y="82">MySQL</text>
+    </g>
+
+    <!-- 生命线 -->
+    <g stroke="#94a3b8" stroke-dasharray="5 4">
+      <path d="M120 100V510"/>
+      <path d="M360 100V275"/>
+      <path d="M600 100V510"/>
+      <path d="M840 100V510"/>
+    </g>
+
+    <text x="120" y="118" font-size="11">
+      Committed = 100
+    </text>
+    <text x="840" y="118" font-size="11">
+      库存 = 10
+    </text>
+
+    <!-- 第一次消费 -->
+    <path d="M120 150H358" stroke="#64748b"
+          marker-end="url(#arrow)"/>
+    <text x="240" y="140">1. Offset 100</text>
+
+    <path d="M360 190H838" stroke="#64748b"
+          marker-end="url(#arrow)"/>
+    <text x="600" y="180">2. 扣减库存</text>
+
+    <path d="M840 230H362" stroke="#16a34a"
+          marker-end="url(#green)"/>
+    <text x="600" y="220" fill="#16a34a">
+      3. 更新成功
+    </text>
+
+    <rect x="765" y="240" width="150" height="30"
+          rx="4" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="840" y="259">库存：10 → 9</text>
+
+    <!-- 崩溃 -->
+    <path d="M350 265L370 285M370 265L350 285"
+          stroke="#dc2626" stroke-width="3"/>
+
+    <text x="490" y="278" fill="#dc2626"
+          font-weight="bold">
+      4. Consumer A 崩溃
+    </text>
+
+    <text x="120" y="285" fill="#dc2626" font-size="12">
+      Offset 101 未提交
+    </text>
+
+    <!-- Rebalance -->
+    <rect x="275" y="300" width="410" height="35"
+          rx="4" fill="#ffedd5" stroke="#d97706"/>
+    <text x="480" y="322" fill="#b45309">
+      5. Rebalance，Consumer B 接管分区
+    </text>
+
+    <!-- 重复消费 -->
+    <path d="M120 365H598" stroke="#d97706"
+          marker-end="url(#orange)"/>
+    <text x="360" y="355" fill="#b45309">
+      6. 重新消费 Offset 100
+    </text>
+
+    <path d="M600 405H838" stroke="#d97706"
+          marker-end="url(#orange)"/>
+    <text x="720" y="395" fill="#b45309">
+      7. 再次扣减库存
+    </text>
+
+    <path d="M840 445H602" stroke="#16a34a"
+          marker-end="url(#green)"/>
+    <text x="720" y="435" fill="#16a34a">
+      8. 更新成功
+    </text>
+
+    <rect x="765" y="455" width="150" height="30"
+          rx="4" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="840" y="474" fill="#dc2626">
+      库存：9 → 8
+    </text>
+
+    <!-- 提交 Offset -->
+    <path d="M600 500H122" stroke="#16a34a"
+          marker-end="url(#green)"/>
+    <text x="360" y="490" fill="#16a34a">
+      9. Commit Offset 101
+    </text>
+
+    <!-- 结果 -->
+    <rect x="35" y="520" width="890" height="30"
+          rx="4" fill="#ffedd5" stroke="#d97706"/>
+
+    <text x="480" y="540" fill="#b45309"
+          font-weight="bold">
+      Offset 100 被处理两次，库存被重复扣减
+    </text>
+
+  </g>
+</svg>

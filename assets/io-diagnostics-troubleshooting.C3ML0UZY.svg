@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080" height="756" viewBox="0 0 1080 756" role="img" aria-labelledby="title desc">
+  <title id="title">MySQL I/O 异常排查路径</title>
+  <desc id="desc">从设备、进程和文件证据定位到外部任务、读 I/O、写 I/O 和存储时延四类排查方向。分支可同时成立，后台任务可能同时产生读写，Swap 属于系统内存压力。</desc>
+  <defs>
+    <style>
+      text {
+        font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+        fill: #334155;
+        font-size: 14px;
+      }
+      .title { font-size: 24px; font-weight: 600; }
+      .heading { font-size: 15px; font-weight: 600; }
+      .muted { font-size: 13px; fill: #64748b; }
+      .center { text-anchor: middle; }
+      .line {
+        fill: none;
+        stroke: #94a3b8;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+      .normal { fill: #ffffff; stroke: #cbd5e1; }
+      .read { fill: #eef2ff; stroke: #a5b4fc; }
+      .write { fill: #f0fdfa; stroke: #5eead4; }
+      .disk { fill: #fff7ed; stroke: #fed7aa; }
+      .read-line { stroke: #818cf8; }
+      .write-line { stroke: #2dd4bf; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="756" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="32" y="38" class="title">MySQL I/O 异常排查</text>
+  <text x="32" y="64" class="muted">
+    设备与进程 → 文件和任务证据 → 读写 / 时延分类 → 验证假设
+  </text>
+  <path d="M32 82H1048" stroke="#e2e8f0"/>
+
+  <!-- 阶段标题 -->
+  <text x="112" y="112" class="muted center">01 · 故障现象</text>
+  <text x="312" y="112" class="muted center">02 · 系统定位</text>
+  <text x="548" y="112" class="muted center">03 · 分类排查</text>
+  <text x="864" y="112" class="muted center">04 · 候选原因与核对方向</text>
+
+  <!-- 根节点 -->
+  <rect x="32" y="348" width="160" height="64"
+        rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="112" y="374" class="heading center">
+    MySQL I/O 异常
+  </text>
+  <text x="112" y="395" class="muted center">
+    磁盘压力突然升高
+  </text>
+
+  <!-- 系统定位 -->
+  <path d="M192 380H224" class="line"/>
+
+  <rect x="224" y="334" width="176" height="92"
+        rx="5" class="normal"/>
+  <text x="312" y="356" class="heading center">操作系统定位</text>
+  <path d="M236 367H388" stroke="#e2e8f0"/>
+  <text x="312" y="386" class="muted center">iostat -xz -y 1 10</text>
+  <text x="312" y="402" class="muted center">pidstat -d 1 10</text>
+  <text x="312" y="418" class="muted center">vmstat 1 10</text>
+
+  <!-- 系统分类主干 -->
+  <path d="M400 380H424
+           M424 154V616
+           M424 154H456
+           M424 278H456
+           M424 458H456
+           M424 616H456" class="line"/>
+
+  <!-- 其他进程 / 任务 -->
+  <rect x="456" y="128" width="184" height="52"
+        rx="5" class="normal"/>
+  <text x="548" y="150" class="heading center">
+    非 MySQL 进程
+  </text>
+  <text x="548" y="168" class="muted center">
+    外部资源竞争
+  </text>
+
+  <path d="M640 154H680" class="line"/>
+
+  <rect x="680" y="128" width="368" height="52"
+        rx="5" class="normal"/>
+  <text x="696" y="150" class="heading">其他进程产生 I/O</text>
+  <text x="696" y="168" class="muted">
+    备份程序、日志采集、同卷其他服务
+  </text>
+
+  <!-- 读 IO -->
+  <rect x="456" y="246" width="184" height="64"
+        rx="5" class="read"/>
+  <text x="548" y="272" class="heading center">MySQL 读 I/O 高</text>
+  <text x="548" y="293" class="muted center">
+    数据读取压力增加
+  </text>
+
+  <!-- 读 IO 分支 -->
+  <path d="M640 278H660
+           M660 212V344
+           M660 212H680
+           M660 256H680
+           M660 300H680
+           M660 344H680"
+        class="line read-line"/>
+
+  <g transform="translate(680,192)">
+    <rect width="368" height="40" rx="4" class="read"/>
+    <text x="12" y="16" font-weight="600">SQL 扫描量增加</text>
+    <text x="12" y="32" class="muted">
+      慢 SQL、全表扫描、执行计划变化
+    </text>
+  </g>
+
+  <g transform="translate(680,236)">
+    <rect width="368" height="40" rx="4" class="read"/>
+    <text x="12" y="16" font-weight="600">
+      Buffer Pool 命中率下降
+    </text>
+    <text x="12" y="32" class="muted">
+      缓存冷启动、热点淘汰、容量不足
+    </text>
+  </g>
+
+  <g transform="translate(680,280)">
+    <rect width="368" height="40" rx="4" class="normal"/>
+    <text x="12" y="16" font-weight="600">磁盘临时文件</text>
+    <text x="12" y="32" class="muted">
+      排序、GROUP BY、JOIN 落盘
+    </text>
+  </g>
+
+  <g transform="translate(680,324)">
+    <rect width="368" height="40" rx="4" class="normal"/>
+    <text x="12" y="16" font-weight="600">大范围数据读取</text>
+    <text x="12" y="32" class="muted">
+      数据备份、DDL、索引构建
+    </text>
+  </g>
+
+  <!-- 写 IO -->
+  <rect x="456" y="426" width="184" height="64"
+        rx="5" class="write"/>
+  <text x="548" y="452" class="heading center">MySQL 写 I/O 高</text>
+  <text x="548" y="473" class="muted center">
+    数据写入与刷盘压力
+  </text>
+
+  <!-- 写 IO 分支 -->
+  <path d="M640 458H660
+           M660 392V568
+           M660 392H680
+           M660 436H680
+           M660 480H680
+           M660 524H680
+           M660 568H680"
+        class="line write-line"/>
+
+  <g transform="translate(680,372)">
+    <rect width="368" height="40" rx="4" class="write"/>
+    <text x="12" y="16" font-weight="600">脏页集中刷盘</text>
+    <text x="12" y="32" class="muted">
+      历史写入积累、Buffer Pool 空闲页不足
+    </text>
+  </g>
+
+  <g transform="translate(680,416)">
+    <rect width="368" height="40" rx="4" class="write"/>
+    <text x="12" y="16" font-weight="600">
+      Redo Log / Checkpoint 压力
+    </text>
+    <text x="12" y="32" class="muted">
+      日志空间回收压力、加速脏页刷盘
+    </text>
+  </g>
+
+  <g transform="translate(680,460)">
+    <rect width="368" height="40" rx="4" class="normal"/>
+    <text x="12" y="16" font-weight="600">日志写入</text>
+    <text x="12" y="32" class="muted">
+      Redo Log、Binlog、Relay Log
+    </text>
+  </g>
+
+  <g transform="translate(680,504)">
+    <rect width="368" height="40" rx="4" class="normal"/>
+    <text x="12" y="16" font-weight="600">后台任务</text>
+    <text x="12" y="32" class="muted">
+      Purge 清理、大事务回滚、DDL、临时文件
+    </text>
+  </g>
+
+  <g transform="translate(680,548)">
+    <rect width="368" height="40" rx="4" class="normal"/>
+    <text x="12" y="16" font-weight="600">主从复制</text>
+    <text x="12" y="32" class="muted">
+      从库复制积压、事务集中回放
+    </text>
+  </g>
+
+  <!-- 存储性能 -->
+  <rect x="456" y="590" width="184" height="52"
+        rx="5" class="disk"/>
+  <text x="548" y="612" class="heading center">
+    I/O 延迟异常
+  </text>
+  <text x="548" y="630" class="muted center">
+    请求量可能没有增加
+  </text>
+
+  <path d="M640 616H680" class="line"/>
+
+  <rect x="680" y="596" width="368" height="40"
+        rx="4" class="disk"/>
+  <text x="692" y="612" font-weight="600">存储性能瓶颈</text>
+  <text x="692" y="628" class="muted">
+    云盘限流、共享卷争用、内存压力 / Swap
+  </text>
+
+  <!-- 左下角：关键认知 -->
+  <rect x="32" y="480" width="368" height="162"
+        rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+
+  <text x="48" y="505" class="heading">关键认知</text>
+  <path d="M48 518H384" stroke="#e2e8f0"/>
+
+  <circle cx="52" cy="539" r="3" fill="#818cf8"/>
+  <text x="64" y="544" font-weight="600">
+    QPS 不变 ≠ SQL 扫描量不变
+  </text>
+  <text x="64" y="561" class="muted">
+    单次查询成本、缓存命中率可能变化
+  </text>
+
+  <circle cx="52" cy="578" r="3" fill="#0d9488"/>
+  <text x="64" y="583" font-weight="600">
+    TPS 不变 ≠ 数据页刷盘量不变
+  </text>
+  <text x="64" y="600" class="muted">
+    当前 I/O 可能来自历史积累的写入
+  </text>
+
+  <circle cx="52" cy="617" r="3" fill="#d97706"/>
+  <text x="64" y="622" font-weight="600">
+    I/O 延迟升高 ≠ I/O 请求量增加
+  </text>
+
+  <!-- 底部记忆口诀 -->
+  <path d="M32 664H1048" stroke="#e2e8f0"/>
+
+  <text x="540" y="691" class="center"
+        font-size="14" font-weight="600">
+    先定位设备与进程，再关联热点文件、SQL 和后台任务。
+  </text>
+
+  <text x="540" y="718" class="muted center">分支可以同时成立：DDL、临时文件、复制和后台清理可能同时产生读写 I/O。</text>
+  <text x="540" y="740" class="muted center">候选原因需要用同一时间窗口的增量验证，不能仅凭 QPS、TPS 或单个指标下结论。</text>
+
+  <!--
+    本图为逻辑排查脑图，各分支并非互斥。
+    DDL、临时文件、复制及后台清理可能同时产生读写 IO。
+    Checkpoint 压力是触发脏页刷盘的原因之一。
+  -->
+</svg>

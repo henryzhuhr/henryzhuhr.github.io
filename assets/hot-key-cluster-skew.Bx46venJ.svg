@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080" height="585"
+     viewBox="0 0 720 390"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Redis Cluster 热点 Key 与负载倾斜</title>
+  <desc id="desc">
+    集群总访问量为十万 QPS，热点 Key 占六万 QPS，
+    导致 Master A 承担约百分之七十三的请求。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/>
+    </marker>
+
+    <marker id="hot-arrow" markerWidth="6" markerHeight="6"
+            refX="5" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#ef4444"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+        text-anchor: middle;
+      }
+
+      .title { font-size: 17px; font-weight: 600; }
+      .heading { font-size: 15px; font-weight: 600; }
+      .metric { font-size: 17px; font-weight: 600; }
+      .label { font-size: 12px; }
+      .small { font-size: 11px; }
+      .muted { font-size: 11px; fill: #64748b; }
+      .hot { fill: #dc2626; }
+      .normal { fill: #0d9488; }
+
+      .line {
+        fill: none;
+        stroke: #94a3b8;
+        stroke-width: 1.6;
+        marker-end: url(#arrow);
+      }
+
+      .hot-line {
+        fill: none;
+        stroke: #ef4444;
+        stroke-width: 5;
+        marker-end: url(#hot-arrow);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+        .muted { fill: #94a3b8; }
+        .hot { fill: #f87171; }
+        .normal { fill: #5eead4; }
+      }
+    </style>
+
+    <g id="key-box">
+      <rect width="196" height="28" rx="4"
+            fill="#64748b" fill-opacity=".07"
+            stroke="#94a3b8" stroke-opacity=".3"/>
+    </g>
+
+    <g id="bar-track">
+      <rect width="196" height="9" rx="3"
+            fill="#94a3b8" fill-opacity=".12"/>
+    </g>
+  </defs>
+
+  <text x="360" y="23" class="title">
+    Redis Cluster 热点 Key 与负载倾斜
+  </text>
+
+  <text x="360" y="43" class="muted">
+    Hot Key &amp; Load Skew
+  </text>
+
+  <!-- Application -->
+  <rect x="220" y="60" width="280" height="48"
+        rx="6" fill="#3b82f6" fill-opacity=".05"
+        stroke="#3b82f6" stroke-opacity=".5"/>
+
+  <text x="360" y="80" class="heading">
+    业务应用 / Cluster Client
+  </text>
+
+  <text x="360" y="96" class="small">
+    总请求量：100,000 QPS
+  </text>
+
+  <!-- Request routing -->
+  <path d="M360 108 V128 H120 V172"
+        class="hot-line"/>
+
+  <path d="M360 128 V172" class="line"/>
+  <path d="M360 128 H600 V172" class="line"/>
+
+  <text x="140" y="151" text-anchor="start" class="small hot">
+    热点流量集中
+  </text>
+
+  <!-- Master A -->
+  <g transform="translate(8 174)">
+    <rect width="224" height="150" rx="7"
+          fill="#ef4444" fill-opacity=".035"
+          stroke="#ef4444" stroke-opacity=".5"/>
+
+    <text x="112" y="23" class="heading hot">
+      Master A
+    </text>
+
+    <text x="112" y="40" class="muted">
+      Slot 0–5460
+    </text>
+
+    <use href="#key-box" x="14" y="53"/>
+
+    <text x="112" y="71" class="small">
+      product:1001（Hot Key）
+    </text>
+
+    <text x="112" y="102" class="metric">
+      73,334 QPS
+    </text>
+
+    <use href="#bar-track" x="14" y="115"/>
+
+    <rect x="14" y="115" width="143.73"
+          height="9" rx="3" fill="#ef4444"/>
+
+    <text x="112" y="140" class="muted">
+      集群流量占比 73.3%
+    </text>
+  </g>
+
+  <!-- Master B -->
+  <g transform="translate(248 174)">
+    <rect width="224" height="150" rx="7"
+          fill="#0d9488" fill-opacity=".035"
+          stroke="#0d9488" stroke-opacity=".5"/>
+
+    <text x="112" y="23" class="heading normal">
+      Master B
+    </text>
+
+    <text x="112" y="40" class="muted">
+      Slot 5461–10922
+    </text>
+
+    <use href="#key-box" x="14" y="53"/>
+    <text x="112" y="71" class="small">普通 Key</text>
+
+    <text x="112" y="102" class="metric">
+      13,333 QPS
+    </text>
+
+    <use href="#bar-track" x="14" y="115"/>
+
+    <rect x="14" y="115" width="26.13"
+          height="9" rx="3" fill="#0d9488"/>
+
+    <text x="112" y="140" class="muted">
+      集群流量占比 13.3%
+    </text>
+  </g>
+
+  <!-- Master C -->
+  <g transform="translate(488 174)">
+    <rect width="224" height="150" rx="7"
+          fill="#0d9488" fill-opacity=".035"
+          stroke="#0d9488" stroke-opacity=".5"/>
+
+    <text x="112" y="23" class="heading normal">
+      Master C
+    </text>
+
+    <text x="112" y="40" class="muted">
+      Slot 10923–16383
+    </text>
+
+    <use href="#key-box" x="14" y="53"/>
+    <text x="112" y="71" class="small">普通 Key</text>
+
+    <text x="112" y="102" class="metric">
+      13,333 QPS
+    </text>
+
+    <use href="#bar-track" x="14" y="115"/>
+
+    <rect x="14" y="115" width="26.13"
+          height="9" rx="3" fill="#0d9488"/>
+
+    <text x="112" y="140" class="muted">
+      集群流量占比 13.3%
+    </text>
+  </g>
+
+  <!-- Conclusion -->
+  <rect x="8" y="342" width="704" height="36"
+        rx="5" fill="#64748b" fill-opacity=".04"
+        stroke="#94a3b8" stroke-opacity=".4"/>
+
+  <text x="360" y="364" class="label">
+    键空间分片 ≠ 单 Key 请求分片
+  </text>
+</svg>

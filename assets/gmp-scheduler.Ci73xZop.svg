@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="720"
+     viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+
+  <title id="title">Go GMP 调度架构</title>
+  <desc id="desc">全局与本地运行队列中的 G 由持有 P 的 M 执行；缺少任务时可窃取其他 P 的任务。G 挂起后由各类等待结构管理，唤醒后重新进入可运行状态。</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+
+    <marker id="greenArrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#16a34a"/>
+    </marker>
+
+    <marker id="orangeArrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+
+    <marker id="purpleArrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#7c3aed"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: Arial, "Microsoft YaHei", sans-serif;
+        fill: #1e293b;
+        font-size: 14px;
+        text-anchor: middle;
+      }
+      .title {
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .heading {
+        font-size: 16px;
+        font-weight: bold;
+      }
+      .g {
+        fill: #dcfce7;
+        stroke: #16a34a;
+        stroke-width: 1.5;
+        rx: 6;
+      }
+      .p {
+        fill: #eff6ff;
+        stroke: #2563eb;
+        stroke-width: 2;
+        rx: 10;
+      }
+      .m {
+        fill: #f1f5f9;
+        stroke: #64748b;
+        stroke-width: 2;
+        rx: 10;
+      }
+      .waiting {
+        fill: #fff7ed;
+        stroke: #d97706;
+        stroke-width: 1.5;
+        rx: 6;
+      }
+      .line {
+        fill: none;
+        stroke: #64748b;
+        stroke-width: 2;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1000" height="720" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="500" y="35" class="title">
+    Go GMP Scheduler
+  </text>
+
+  <!-- ==================== 全局运行队列 ==================== -->
+
+  <rect x="220" y="60" width="560" height="100"
+        rx="10" fill="#f8fafc" stroke="#64748b"
+        stroke-width="2" stroke-dasharray="6 4"/>
+
+  <text x="500" y="85" class="heading">
+    Global Run Queue（全局运行队列）
+  </text>
+
+  <rect x="280" y="105" width="70" height="35" class="g"/>
+  <rect x="370" y="105" width="70" height="35" class="g"/>
+  <rect x="460" y="105" width="70" height="35" class="g"/>
+  <rect x="550" y="105" width="70" height="35" class="g"/>
+  <rect x="640" y="105" width="70" height="35" class="g"/>
+
+  <text x="315" y="127">G9</text>
+  <text x="405" y="127">G10</text>
+  <text x="495" y="127">G11</text>
+  <text x="585" y="127">G12</text>
+  <text x="675" y="127">G13</text>
+
+  <!-- 全局队列到 P -->
+  <path d="M350 160 V185 H250 V220" class="line"/>
+  <path d="M650 160 V185 H750 V220" class="line"/>
+
+  <text x="500" y="183">获取可运行的 G</text>
+
+  <!-- ==================== P0 ==================== -->
+
+  <rect x="80" y="220" width="340" height="135" class="p"/>
+
+  <text x="250" y="245" class="heading">
+    P0（逻辑处理器）
+  </text>
+
+  <text x="250" y="270">
+    Local Run Queue（本地运行队列）
+  </text>
+
+  <rect x="100" y="290" width="65" height="35" class="g"/>
+  <rect x="180" y="290" width="65" height="35" class="g"/>
+  <rect x="260" y="290" width="65" height="35" class="g"/>
+  <rect x="340" y="290" width="65" height="35" class="g"/>
+
+  <text x="132" y="312">G1</text>
+  <text x="212" y="312">G2</text>
+  <text x="292" y="312">G3</text>
+  <text x="372" y="312">G4</text>
+
+  <!-- ==================== P1 ==================== -->
+
+  <rect x="580" y="220" width="340" height="135" class="p"/>
+
+  <text x="750" y="245" class="heading">
+    P1（逻辑处理器）
+  </text>
+
+  <text x="750" y="270">
+    Local Run Queue（本地运行队列）
+  </text>
+
+  <rect x="600" y="290" width="65" height="35" class="g"/>
+  <rect x="680" y="290" width="65" height="35" class="g"/>
+  <rect x="760" y="290" width="65" height="35" class="g"/>
+  <rect x="840" y="290" width="65" height="35" class="g"/>
+
+  <text x="632" y="312">G5</text>
+  <text x="712" y="312">G6</text>
+  <text x="792" y="312">G7</text>
+  <text x="872" y="312">G8</text>
+
+  <!-- ==================== Work Stealing ==================== -->
+
+  <path d="M580 305 H420"
+        fill="none"
+        stroke="#7c3aed"
+        stroke-width="2"
+        stroke-dasharray="6 4"
+        marker-end="url(#purpleArrow)"/>
+
+  <text x="500" y="283" style="fill: #7c3aed">
+    Work Stealing
+  </text>
+
+  <text x="500" y="298" font-size="12">
+    缺少任务时窃取
+  </text>
+
+  <!-- ==================== M0 ==================== -->
+
+  <path d="M250 355 V400" class="line"/>
+
+  <text x="295" y="380">绑定</text>
+
+  <rect x="110" y="400" width="280" height="90" class="m"/>
+
+  <text x="250" y="425" class="heading">
+    M0（OS Thread）
+  </text>
+
+  <rect x="160" y="440" width="180" height="35" class="g"/>
+
+  <text x="250" y="462">
+    G14（Running）
+  </text>
+
+  <!-- ==================== M1 ==================== -->
+
+  <path d="M750 355 V400" class="line"/>
+
+  <text x="795" y="380">绑定</text>
+
+  <rect x="610" y="400" width="280" height="90" class="m"/>
+
+  <text x="750" y="425" class="heading">
+    M1（OS Thread）
+  </text>
+
+  <rect x="660" y="440" width="180" height="35" class="g"/>
+
+  <text x="750" y="462">
+    G15（Running）
+  </text>
+
+  <!-- ==================== 阻塞路径 ==================== -->
+
+  <path d="M250 490 V520 H500 V560"
+        fill="none"
+        stroke="#d97706"
+        stroke-width="2"
+        marker-end="url(#orangeArrow)"/>
+
+  <path d="M750 490 V520 H500"
+        fill="none"
+        stroke="#d97706"
+        stroke-width="2"/>
+
+  <text x="575" y="545">
+    G 挂起 / gopark
+  </text>
+
+  <!-- ==================== 等待队列 ==================== -->
+
+  <rect x="80" y="560" width="840" height="125"
+        rx="10"
+        fill="#fffbeb"
+        stroke="#d97706"
+        stroke-width="2"
+        stroke-dasharray="6 4"/>
+
+  <text x="500" y="585" class="heading">
+    Wait Queues（各类等待结构，非统一队列）
+  </text>
+
+  <!-- Channel -->
+  <rect x="100" y="600" width="180" height="65" class="waiting"/>
+
+  <text x="190" y="622">Channel</text>
+  <text x="190" y="643">sendq / recvq</text>
+  <text x="190" y="659">G16, G17</text>
+
+  <!-- Mutex -->
+  <rect x="305" y="600" width="180" height="65" class="waiting"/>
+
+  <text x="395" y="622">Mutex</text>
+  <text x="395" y="643">Semaphore</text>
+  <text x="395" y="659">G18, G19</text>
+
+  <!-- Netpoller -->
+  <rect x="510" y="600" width="180" height="65" class="waiting"/>
+
+  <text x="600" y="622">Netpoller</text>
+  <text x="600" y="643">Network I/O</text>
+  <text x="600" y="659">G20</text>
+
+  <!-- Timer -->
+  <rect x="715" y="600" width="180" height="65" class="waiting"/>
+
+  <text x="805" y="622">Timer</text>
+  <text x="805" y="643">time.Sleep</text>
+  <text x="805" y="659">G21</text>
+
+  <!-- ==================== 唤醒到本地队列 ==================== -->
+
+  <path d="M80 630 H30 V285 H80"
+        fill="none"
+        stroke="#16a34a"
+        stroke-width="2"
+        stroke-dasharray="6 4"
+        marker-end="url(#greenArrow)"/>
+
+  <text x="20" y="460"
+        transform="rotate(-90 20 460)">
+    goready / 唤醒
+  </text>
+
+  <!-- ==================== 唤醒到全局队列 ==================== -->
+
+  <path d="M920 630 H970 V110 H780"
+        fill="none"
+        stroke="#16a34a"
+        stroke-width="2"
+        stroke-dasharray="6 4"
+        marker-end="url(#greenArrow)"/>
+
+  <text x="985" y="370"
+        transform="rotate(-90 985 370)">
+    唤醒后重新进入运行队列
+  </text>
+
+</svg>

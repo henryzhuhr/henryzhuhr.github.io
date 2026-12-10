@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080" height="687"
+     viewBox="0 0 720 458"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">热点 Key 多级缓存与请求合并</title>
+  <desc id="desc">
+    应用实例通过本地缓存减少 Redis 访问，
+    通过进程内请求合并减少重复加载，
+    Redis 未命中时执行受控数据库回源。
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/>
+    </marker>
+
+    <marker id="return-arrow" markerWidth="7" markerHeight="7"
+            refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7Z" fill="#0d9488"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        fill: #334155;
+      }
+
+      .title { font-size: 17px; font-weight: 600; }
+      .heading { font-size: 14px; font-weight: 600; }
+      .label { font-size: 12px; }
+      .small { font-size: 11px; }
+      .muted { font-size: 11px; fill: #64748b; }
+      .success { fill: #0d9488; }
+
+      .app {
+        fill: #3b82f6;
+        fill-opacity: .04;
+        stroke: #3b82f6;
+        stroke-opacity: .4;
+      }
+
+      .local {
+        fill: #0d9488;
+        fill-opacity: .07;
+        stroke: #0d9488;
+        stroke-opacity: .5;
+      }
+
+      .redis {
+        fill: #ef4444;
+        fill-opacity: .05;
+        stroke: #ef4444;
+        stroke-opacity: .5;
+      }
+
+      .control {
+        fill: #d97706;
+        fill-opacity: .05;
+        stroke: #d97706;
+        stroke-opacity: .5;
+      }
+
+      .line {
+        fill: none;
+        stroke: #94a3b8;
+        stroke-width: 1.3;
+        marker-end: url(#arrow);
+      }
+
+      .return {
+        fill: none;
+        stroke: #0d9488;
+        stroke-width: 1.2;
+        stroke-dasharray: 4 3;
+        marker-end: url(#return-arrow);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e2e8f0; }
+        .muted { fill: #94a3b8; }
+        .success { fill: #5eead4; }
+      }
+    </style>
+
+    <g id="application">
+      <rect width="212" height="114" rx="5" class="app"/>
+
+      <rect x="12" y="28" width="188" height="30"
+            rx="4" class="local"/>
+
+      <text x="106" y="47" text-anchor="middle"
+            class="label">L1 本地缓存</text>
+
+      <path d="M106 58 V75" class="line"/>
+
+      <rect x="12" y="75" width="188" height="28"
+            rx="4" class="control"/>
+
+      <text x="106" y="93" text-anchor="middle"
+            class="small">Singleflight / 请求合并</text>
+    </g>
+  </defs>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle"
+        class="title">热点 Key 多级缓存与请求合并</text>
+
+  <text x="360" y="44" text-anchor="middle"
+        class="muted">
+    Multi-level Cache &amp; Request Coalescing
+  </text>
+
+  <!-- Incoming requests -->
+  <rect x="190" y="60" width="340" height="40"
+        rx="6" class="app"/>
+
+  <text x="360" y="77" text-anchor="middle"
+        class="heading">热点业务请求</text>
+
+  <text x="360" y="92" text-anchor="middle"
+        class="small">100,000 QPS</text>
+
+  <path d="M360 100 V124" class="line"/>
+
+  <!-- Application cluster -->
+  <rect x="16" y="124" width="688" height="158"
+        rx="7" fill="#64748b" fill-opacity=".025"
+        stroke="#94a3b8" stroke-opacity=".5"/>
+
+  <text x="30" y="143" class="label"
+        font-weight="600">应用服务集群</text>
+
+  <use href="#application" x="30" y="153"/>
+  <use href="#application" x="254" y="153"/>
+  <use href="#application" x="478" y="153"/>
+
+  <g text-anchor="middle" class="label">
+    <text x="136" y="170">Application A</text>
+    <text x="360" y="170">Application B</text>
+    <text x="584" y="170">Application C</text>
+  </g>
+
+  <!-- Cache hit return -->
+  <path d="M230 196 H238 V112 H545 V80 H530"
+        class="return"/>
+
+  <text x="555" y="111" class="small success">
+    命中直接返回
+  </text>
+
+  <!-- L1 misses -->
+  <path d="M136 267 V299 H360
+           M360 267 V299
+           M584 267 V299 H360"
+        fill="none" stroke="#94a3b8"
+        stroke-width="1.3"/>
+
+  <path d="M360 299 V322" class="line"/>
+
+  <text x="28" y="298" class="small success">
+    L1 命中率 95%
+  </text>
+
+  <text x="376" y="316" class="small">
+    约 5,000 QPS*
+  </text>
+
+  <!-- Redis -->
+  <rect x="190" y="322" width="340" height="40"
+        rx="5" class="redis"/>
+
+  <text x="360" y="346" text-anchor="middle"
+        class="heading">L2 Redis Cache</text>
+
+  <path d="M360 362 V380" class="line"/>
+
+  <!-- Database protection -->
+  <rect x="190" y="380" width="340" height="25"
+        rx="4" class="control"/>
+
+  <text x="360" y="397" text-anchor="middle"
+        class="small">
+    未命中：重建协调 / 回源限流
+  </text>
+
+  <path d="M360 405 V420" class="line"/>
+
+  <!-- Database -->
+  <rect x="190" y="420" width="340" height="30"
+        rx="5" class="local"/>
+
+  <text x="360" y="439" text-anchor="middle"
+        class="heading">Database</text>
+
+  <text x="16" y="442" font-size="10"
+        class="muted">
+    * 未计额外刷新，合并后可进一步降低
+  </text>
+</svg>

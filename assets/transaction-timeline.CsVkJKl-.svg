@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="990" viewBox="0 0 1000 990" role="img" aria-labelledby="title description">
+  <title id="title">RR 下双事务操作、当前记录与 Undo 的完整时序</title>
+  <desc id="description">从 T1 到 T8，A 保留旧 Read View，B 更新并读到自身写入；B 提交后 A 仍通过 Undo 读取 1000。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#0d9488"/>
+    </marker>
+
+    <!-- 事务 A 操作框 -->
+    <g id="boxA">
+      <rect width="210" height="90" rx="5"
+            fill="#eff6ff" stroke="#2563eb"/>
+    </g>
+
+    <!-- 事务 B 操作框 -->
+    <g id="boxB">
+      <rect width="210" height="90" rx="5"
+            fill="#f5f3ff" stroke="#7c3aed"/>
+    </g>
+
+    <!-- 初始记录 -->
+    <g id="row100">
+      <rect width="200" height="90" rx="5"
+            fill="#f8fafc" stroke="#94a3b8"/>
+      <g text-anchor="middle" fill="#334155">
+        <text x="100" y="25" font-weight="bold">balance = 1000</text>
+        <text x="100" y="50">TRX_ID = 100</text>
+        <text x="100" y="75">ROLL_PTR = P0</text>
+      </g>
+    </g>
+
+    <!-- 修改后的当前记录 -->
+    <g id="row102">
+      <rect width="200" height="90" rx="5"
+            fill="#fff7ed" stroke="#d97706"/>
+      <g text-anchor="middle" fill="#334155">
+        <text x="100" y="25" font-weight="bold">balance = 800</text>
+        <text x="100" y="50">TRX_ID = 102</text>
+        <text x="100" y="75">ROLL_PTR = U1</text>
+      </g>
+    </g>
+
+    <!-- Undo Log -->
+    <g id="undo1">
+      <rect width="225" height="90" rx="5"
+            fill="#f0fdfa" stroke="#0d9488"/>
+      <g text-anchor="middle" fill="#115e59">
+        <text x="112" y="20" font-weight="bold">U1 可重建的旧版本</text>
+        <text x="112" y="41">balance = 1000</text>
+        <text x="112" y="62">TRX_ID = 100</text>
+        <text x="112" y="82">ROLL_PTR = P0</text>
+      </g>
+    </g>
+
+    <g id="link">
+      <path d="M0 0 H40" fill="none"
+            stroke="#0d9488" stroke-width="2"
+            marker-end="url(#arrow)"/>
+    </g>
+  </defs>
+
+  <rect width="1000" height="990" fill="white"/>
+
+  <g font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif"
+     font-size="14">
+
+    <!-- 四个纵向泳道 -->
+    <rect x="50" y="5" width="230" height="975"
+          rx="5" fill="#f8faff" stroke="#bfdbfe"/>
+    <rect x="290" y="5" width="230" height="975"
+          rx="5" fill="#faf8ff" stroke="#ddd6fe"/>
+    <rect x="530" y="5" width="220" height="975"
+          rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="760" y="5" width="235" height="975"
+          rx="5" fill="#f5fdfa" stroke="#99f6e4"/>
+
+    <!-- 列标题 -->
+    <g font-size="18" font-weight="bold"
+       text-anchor="middle">
+      <text x="165" y="30" fill="#2563eb">事务 A · 101</text>
+      <text x="405" y="30" fill="#7c3aed">事务 B · 102</text>
+      <text x="640" y="30" fill="#334155">聚簇索引记录</text>
+      <text x="877" y="30" fill="#0d9488">Undo Log 版本链</text>
+    </g>
+
+    <!-- 时间轴 -->
+    <g text-anchor="middle" fill="#64748b">
+      <text x="25" y="100">初始</text>
+      <text x="25" y="203">T1</text>
+      <text x="25" y="306">T2</text>
+      <text x="25" y="409">T3</text>
+      <text x="25" y="512">T4</text>
+      <text x="25" y="615">T5</text>
+      <text x="25" y="718">T6</text>
+      <text x="25" y="821">T7</text>
+      <text x="25" y="924">T8</text>
+    </g>
+
+    <g stroke="#cbd5e1" stroke-dasharray="4 4">
+      <path d="M0 45 H995"/>
+      <path d="M0 148 H995"/>
+      <path d="M0 251 H995"/>
+      <path d="M0 354 H995"/>
+      <path d="M0 457 H995"/>
+      <path d="M0 560 H995"/>
+      <path d="M0 663 H995"/>
+      <path d="M0 766 H995"/>
+      <path d="M0 869 H995"/>
+    </g>
+
+    <!-- 当前记录随时间变化 -->
+    <use href="#row100" x="540" y="52"/>
+    <use href="#row100" x="540" y="155"/>
+    <use href="#row100" x="540" y="258"/>
+    <use href="#row100" x="540" y="361"/>
+
+    <use href="#row102" x="540" y="464"/>
+    <use href="#row102" x="540" y="567"/>
+    <use href="#row102" x="540" y="670"/>
+    <use href="#row102" x="540" y="773"/>
+    <use href="#row102" x="540" y="876"/>
+
+    <!-- Undo Log 版本链 -->
+    <use href="#undo1" x="765" y="464"/>
+    <use href="#undo1" x="765" y="567"/>
+    <use href="#undo1" x="765" y="670"/>
+    <use href="#undo1" x="765" y="773"/>
+    <use href="#undo1" x="765" y="876"/>
+
+    <g stroke="#0d9488" stroke-width="2"
+       fill="none" marker-end="url(#arrow)">
+      <path d="M740 509 H762"/>
+      <path d="M740 612 H762"/>
+      <path d="M740 715 H762"/>
+      <path d="M740 818 H762"/>
+      <path d="M740 921 H762"/>
+    </g>
+
+    <g text-anchor="middle" fill="#94a3b8">
+      <text x="877" y="100">暂无 Update Undo</text>
+      <text x="877" y="203">暂无 Update Undo</text>
+      <text x="877" y="306">暂无 Update Undo</text>
+      <text x="877" y="409">暂无 Update Undo</text>
+    </g>
+
+    <!-- T1：A 开启事务 -->
+    <use href="#boxA" x="60" y="155"/>
+    <g text-anchor="middle" fill="#2563eb">
+      <text x="165" y="188" font-weight="bold">BEGIN + 预分配 ID</text>
+      <text x="165" y="218">Read View = null</text>
+    </g>
+
+    <!-- T2：B 开启事务 -->
+    <use href="#boxB" x="300" y="258"/>
+    <g text-anchor="middle" fill="#7c3aed">
+      <text x="405" y="291" font-weight="bold">BEGIN + 预分配 ID</text>
+      <text x="405" y="321">Read View = null</text>
+    </g>
+
+    <!-- T3：A 第一次快照读 -->
+    <use href="#boxA" x="60" y="361"/>
+    <g text-anchor="middle" fill="#2563eb">
+      <text x="165" y="380" font-weight="bold">SELECT → 1000</text>
+      <text x="165" y="400">creator = 101</text>
+      <text x="165" y="420">m_ids = [102]</text>
+      <text x="165" y="440">min = 102, max = 103</text>
+    </g>
+
+    <!-- T4：B 修改数据 -->
+    <use href="#boxB" x="300" y="464"/>
+    <g text-anchor="middle" fill="#7c3aed">
+      <text x="405" y="490" font-weight="bold">UPDATE → 800</text>
+      <text x="405" y="514">生成 Undo Log U1</text>
+      <text x="405" y="538">Read View = null</text>
+    </g>
+
+    <!-- T5：B 第一次快照读 -->
+    <use href="#boxB" x="300" y="567"/>
+    <g text-anchor="middle" fill="#7c3aed">
+      <text x="405" y="586" font-weight="bold">SELECT → 800</text>
+      <text x="405" y="606">creator = 102</text>
+      <text x="405" y="626">m_ids = [101]</text>
+      <text x="405" y="646">min = 101, max = 103</text>
+    </g>
+
+    <!-- T6：B 提交 -->
+    <use href="#boxB" x="300" y="670"/>
+    <g text-anchor="middle" fill="#7c3aed">
+      <text x="405" y="703" font-weight="bold">COMMIT</text>
+      <text x="405" y="733">释放 Read View B</text>
+    </g>
+
+    <!-- T7：A 再次快照读 -->
+    <use href="#boxA" x="60" y="773"/>
+    <g text-anchor="middle" fill="#2563eb">
+      <text x="165" y="792" font-weight="bold">SELECT → 1000</text>
+      <text x="165" y="812">复用 Read View A</text>
+      <text x="165" y="832">m_ids = [102]</text>
+      <text x="165" y="852">min = 102, max = 103</text>
+    </g>
+
+    <!-- T8：A 提交 -->
+    <use href="#boxA" x="60" y="876"/>
+    <g text-anchor="middle" fill="#2563eb">
+      <text x="165" y="909" font-weight="bold">COMMIT</text>
+      <text x="165" y="939">释放 Read View A</text>
+    </g>
+
+  </g>
+</svg>

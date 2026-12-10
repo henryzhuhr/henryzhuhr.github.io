@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="460" viewBox="0 0 900 460">
+
+  <defs>
+    <marker id="blue" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#2563eb"/>
+    </marker>
+
+    <marker id="purple" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#9333ea"/>
+    </marker>
+
+    <g id="broker">
+      <rect width="315" height="110" rx="5"
+            fill="#ffffff" stroke="#94a3b8"/>
+    </g>
+
+    <g id="partition">
+      <rect width="130" height="65" rx="4"
+            fill="#dcfce7" stroke="#16a34a"/>
+      <text x="65" y="47" fill="#166534">Leader</text>
+    </g>
+
+    <g id="consumer">
+      <rect width="170" height="90" rx="5"
+            fill="#dbeafe" stroke="#2563eb"/>
+      <text x="85" y="50" fill="#334155">
+        Assigned Partitions
+      </text>
+    </g>
+  </defs>
+
+  <g font-family="sans-serif" font-size="13"
+     text-anchor="middle" fill="#334155">
+
+    <!-- Consumer Group -->
+    <rect x="15" y="35" width="210" height="380"
+          rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+
+    <text x="120" y="60" font-weight="bold">
+      Consumer Group
+    </text>
+    <text x="120" y="82" fill="#64748b">
+      group.id = order-service
+    </text>
+
+    <use href="#consumer" x="35" y="110"/>
+    <text x="120" y="137" font-weight="bold">
+      Consumer A
+    </text>
+    <text x="120" y="180">P0, P1</text>
+
+    <use href="#consumer" x="35" y="285"/>
+    <text x="120" y="312" font-weight="bold">
+      Consumer B
+    </text>
+    <text x="120" y="355">P2</text>
+
+    <!-- Kafka Cluster -->
+    <rect x="530" y="15" width="355" height="420"
+          rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="707" y="36" font-weight="bold">
+      Kafka Cluster
+    </text>
+
+    <!-- Broker 0 -->
+    <use href="#broker" x="550" y="48"/>
+    <text x="707" y="67" font-weight="bold">Broker 0</text>
+
+    <use href="#partition" x="565" y="78"/>
+    <text x="630" y="103" font-weight="bold"
+          fill="#166534">orders-P0</text>
+
+    <!-- Broker 1 -->
+    <use href="#broker" x="550" y="173"/>
+    <text x="707" y="192" font-weight="bold">Broker 1</text>
+
+    <use href="#partition" x="565" y="203"/>
+    <text x="630" y="228" font-weight="bold"
+          fill="#166534">orders-P1</text>
+
+    <!-- Group Coordinator -->
+    <rect x="710" y="200" width="140" height="35"
+          rx="4" fill="#f3e8ff" stroke="#9333ea"/>
+    <text x="780" y="221" font-size="11"
+          font-weight="bold" fill="#7e22ce">
+      Group Coordinator
+    </text>
+
+    <!-- Internal Topic -->
+    <rect x="710" y="242" width="140" height="30"
+          rx="4" fill="#f3e8ff" stroke="#9333ea"/>
+    <text x="780" y="254" font-size="10" fill="#7e22ce">
+      __consumer_offsets
+    </text>
+    <text x="780" y="266" font-size="10" fill="#7e22ce">
+      P7 Leader
+    </text>
+
+    <path d="M780 235V242" stroke="#9333ea"/>
+
+    <!-- Broker 2 -->
+    <use href="#broker" x="550" y="298"/>
+    <text x="707" y="317" font-weight="bold">Broker 2</text>
+
+    <use href="#partition" x="565" y="328"/>
+    <text x="630" y="353" font-weight="bold"
+          fill="#166534">orders-P2</text>
+
+    <!-- Data Plane -->
+    <g stroke="#2563eb" stroke-width="1.7"
+       fill="none"
+       marker-start="url(#blue)"
+       marker-end="url(#blue)">
+
+      <path d="M205 130H300V110H565"/>
+      <path d="M205 155H350V235H565"/>
+      <path d="M205 345H565"/>
+
+    </g>
+
+    <g fill="#2563eb" font-size="11">
+      <text x="430" y="102">Fetch P0</text>
+      <text x="445" y="226">Fetch P1</text>
+      <text x="430" y="337">Fetch P2</text>
+    </g>
+
+    <!-- Control Plane -->
+    <g stroke="#9333ea" stroke-width="1.5"
+       stroke-dasharray="5 4" fill="none"
+       marker-start="url(#purple)"
+       marker-end="url(#purple)">
+
+      <path d="M205 185H265V165H780V200"/>
+      <path d="M205 300H290V290H875V217H850"/>
+
+    </g>
+
+    <g fill="#9333ea" font-size="11">
+      <text x="425" y="157">
+        Group Management / Offset Commit
+      </text>
+      <text x="425" y="282">
+        Group Management / Offset Commit
+      </text>
+    </g>
+
+    <!-- Legend -->
+    <path d="M240 445H275" stroke="#2563eb"
+          stroke-width="2"/>
+    <text x="345" y="449" fill="#2563eb">
+      Data Plane
+    </text>
+
+    <path d="M450 445H485" stroke="#9333ea"
+          stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="560" y="449" fill="#9333ea">
+      Control Plane
+    </text>
+
+  </g>
+</svg>
